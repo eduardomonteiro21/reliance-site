@@ -159,8 +159,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .col.r{grid-template-rows:56fr 44fr}
 .cell{position:relative;overflow:hidden;display:block;min-height:0;isolation:isolate}
 .cell:first-child{border-bottom:1px solid var(--line)}
-.cell .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.1);transition:opacity .9s ease,transform 1.6s var(--ease);z-index:-1}
-.cell .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,40,22,.08),rgba(14,40,22,.38))}
+.cell .bg{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;transform:scale(1.1);transition:opacity .9s ease,transform 1.6s var(--ease);z-index:0}
+.cell .bg img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+.cell .lbl,.cell .desc{z-index:2}
+.cell .bg::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;background:linear-gradient(180deg,rgba(14,40,22,.08),rgba(14,40,22,.38))}
 .cell .lbl{position:absolute;color:var(--ink);transition:color .6s ease;white-space:nowrap}
 .cell .lbl b{font-weight:500}
 .cell .desc{position:absolute;font-size:calc(15*var(--px));font-weight:300;line-height:1.4;max-width:26ch;color:var(--paper);opacity:0;transform:translateY(calc(10*var(--px)));transition:opacity .6s ease,transform .8s var(--ease)}
@@ -1005,6 +1007,24 @@ button.ghost:disabled{opacity:.6;cursor:wait}
 .ta-now p{margin:0;font-weight:300;line-height:1.6;color:rgba(251,250,246,.86);max-width:44ch}
 @media(max-width:900px){.ta-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ta-s,.ta-d{display:none}.ta-t{font-size:64px}.ta-t.big{font-size:84px}.ta-st{font-size:34px}}
+
+/* phones: the four squares follow the chapter order 1-2-3-4 */
+@media(max-width:760px){.index .c1{order:1}.index .c2{order:2}.index .c3{order:3}.index .c4{order:4}}
+
+/* ---- privacy policy ---- */
+.pp{max-width:min(100%,64em)}
+.pp-lead{margin:0 0 10px;font-size:max(18px,1.5vw);font-weight:300;line-height:1.5;color:var(--ink)}
+.pp-date{display:block;color:var(--green);font-size:calc(11*var(--px));letter-spacing:.22em;margin-bottom:clamp(calc(30*var(--px)),4vw,calc(50*var(--px)))}
+.pp h2{margin:clamp(calc(34*var(--px)),4vw,calc(52*var(--px))) 0 calc(14*var(--px));font-size:max(20px,1.6vw);font-weight:400;letter-spacing:-.01em;color:var(--ink)}
+.pp h2:first-of-type{margin-top:0}
+.pp p,.pp li{font-size:max(15px,1.08vw);font-weight:300;line-height:1.7;color:var(--ink-2)}
+.pp p{margin:0 0 calc(12*var(--px))}
+.pp ul{margin:0 0 calc(14*var(--px));padding-left:calc(20*var(--px))}
+.pp li{margin-bottom:calc(6*var(--px))}
+.pp li::marker{color:var(--green)}
+.pp b{font-weight:500;color:var(--ink)}
+.pp a,.pp-link{color:var(--green);text-decoration:underline;text-underline-offset:calc(3*var(--px))}
+.legal a+a{margin-left:calc(18*var(--px))}
 </style>
 
 
@@ -1132,12 +1152,12 @@ button.ghost:disabled{opacity:.6;cursor:wait}
   <section class="index" id="indice" aria-label="Capítulos">
     <a class="mark" href="#topo" aria-label="Topo"><img src="media/logo-simbolo.svg" alt=""></a>
     <div class="col l">
-      <a class="cell c1" href="#quem-somos" data-go="quem-somos" data-img="media/terminal-portaria.jpg"><span class="bg" data-bg="media/terminal-portaria.jpg"></span><span class="desc">Desde 1999 em Santos, com 33 portos atendidos e 3 bases no Brasil.</span><span class="lbl caps">1. Quem somos</span></a>
-      <a class="cell c4" href="#agenciamento" data-go="agenciamento" data-img="media/ag-sol-do-brasil-rebocadores.jpg"><span class="bg" data-bg="media/ag-sol-do-brasil-rebocadores.jpg"></span><span class="desc">Cuidamos do navio do aviso de chegada até a saída.</span><span class="lbl caps">4. Agenciamento marítimo</span></a>
+      <a class="cell c1" href="#quem-somos" data-go="quem-somos" data-img="media/terminal-portaria.jpg"><span class="bg"><img src="media/thumbs/terminal-portaria.jpg" srcset="media/thumbs/terminal-portaria.jpg 900w, media/terminal-portaria.jpg 1600w" sizes="(max-width:760px) 60vw, 62vw" alt="" decoding="async"></span><span class="desc">Desde 1999 em Santos, com 33 portos atendidos e 3 bases no Brasil.</span><span class="lbl caps">1. Quem somos</span></a>
+      <a class="cell c4" href="#agenciamento" data-go="agenciamento" data-img="media/ag-sol-do-brasil-rebocadores.jpg"><span class="bg"><img src="media/thumbs/ag-sol-do-brasil-rebocadores.jpg" srcset="media/thumbs/ag-sol-do-brasil-rebocadores.jpg 746w, media/ag-sol-do-brasil-rebocadores.jpg 1142w" sizes="(max-width:760px) 60vw, 62vw" alt="" decoding="async"></span><span class="desc">Cuidamos do navio do aviso de chegada até a saída.</span><span class="lbl caps">4. Agenciamento marítimo</span></a>
     </div>
     <div class="col r">
-      <a class="cell c2" href="#terminal" data-go="terminal" data-img="media/terminal-drone-armazem.jpg"><span class="bg" data-bg="media/terminal-drone-armazem.jpg"></span><span class="desc">71.980 m² no Cais do Saboó, 2 berços e 4 moegas próprias.</span><span class="lbl caps">2. Relianceport Terminals</span></a>
-      <a class="cell c3" href="#operacao" data-go="operacao" data-img="media/op-lingada-ceu.jpg"><span class="bg" data-bg="media/op-lingada-ceu.jpg" style="background-position:50% 58%"></span><span class="desc">Operador nº 215, com equipe e equipamentos próprios.</span><span class="lbl caps">3. Operação portuária</span></a>
+      <a class="cell c2" href="#terminal" data-go="terminal" data-img="media/terminal-drone-armazem.jpg"><span class="bg"><img src="media/thumbs/terminal-drone-armazem.jpg" srcset="media/thumbs/terminal-drone-armazem.jpg 900w, media/terminal-drone-armazem.jpg 1600w" sizes="(max-width:760px) 60vw, 62vw" alt="" decoding="async"></span><span class="desc">71.980 m² no Cais do Saboó, 2 berços e 4 moegas próprias.</span><span class="lbl caps">2. Relianceport Terminals</span></a>
+      <a class="cell c3" href="#operacao" data-go="operacao" data-img="media/op-lingada-ceu.jpg"><span class="bg"><img src="media/thumbs/op-lingada-ceu.jpg" srcset="media/thumbs/op-lingada-ceu.jpg 675w, media/op-lingada-ceu.jpg 1086w" sizes="(max-width:760px) 60vw, 62vw" alt="" decoding="async" style="object-position:50% 58%"></span><span class="desc">Operador nº 215, com equipe e equipamentos próprios.</span><span class="lbl caps">3. Operação portuária</span></a>
     </div>
   </section>
 
@@ -1781,7 +1801,7 @@ button.ghost:disabled{opacity:.6;cursor:wait}
             <input id="c-cv" name="curriculo" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
             <label class="cv-box" for="c-cv"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg><span class="cv-t"><b class="cv-empty">Anexar currículo *</b><b class="cv-file" id="cv-name" data-noi18n></b><span class="cv-hint">PDF ou Word, até 5 MB. Toque para escolher ou arraste o arquivo aqui.</span></span><span class="cv-x caps">Trocar</span></label>
           </div>
-          <label class="full chk" for="c-ok"><input id="c-ok" type="checkbox"><span>Autorizo a Reliance a usar meus dados e meu currículo apenas em processos seletivos.</span></label>
+          <label class="full chk" for="c-ok"><input id="c-ok" type="checkbox"><span>Autorizo a Reliance a usar meus dados e meu currículo apenas em processos seletivos. <a class="pp-link" href="#privacidade">Política de privacidade</a></span></label>
           <div class="full apply-send">
             <button class="ghost caps solid" id="apply-go" type="submit">Enviar candidatura</button>
             <span class="apply-msg" id="apply-msg" role="status"></span>
@@ -1794,6 +1814,75 @@ button.ghost:disabled{opacity:.6;cursor:wait}
           <input type="hidden" id="ap-msg" name="mensagem"><input type="hidden" id="ap-arq" name="arquivo"><input type="hidden" id="ap-file" name="file64_0">
           <a id="ap-send" idata="ap-origem, ap-nome, ap-tel, ap-email, ap-area, ap-base, ap-link, ap-msg, ap-arq, ap-file" tabindex="-1"></a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><a class="next" href="#topo" data-go="topo"><span class="caps">Voltar ao início</span><div class="big"><span>Reliance</span><span class="arr">→</span></div></a></div>
+</article>
+<article class="view chapter" data-view="privacidade" data-title="Política de privacidade" hidden>
+  <section class="sec page-head">
+    <div class="wrap">
+      <span class="label" data-r>LGPD · Lei nº 13.709/2018</span>
+      <h1 class="say" data-r>Política de privacidade</h1>
+    </div>
+  </section>
+  <section class="sec tight pp-sec" data-noi18n>
+    <div class="wrap">
+      <div class="pp" data-r>
+        <p class="pp-lead">Como a Reliance Agenciamento e Serviços Portuários Ltda. trata os dados pessoais de quem visita este site e de quem fala com a gente por ele.</p>
+        <p class="pp-date caps">Última atualização: dezembro de 2026</p>
+
+        <h2>1. Quem é responsável pelos dados</h2>
+        <p>Reliance Agenciamento e Serviços Portuários Ltda., Alameda Armênio Mendes, 66, cj. 1702, Aparecida, Santos/SP, CEP 11035-260. Para qualquer assunto de privacidade, escreva para <a href="mailto:contato@relianceport.com.br">contato@relianceport.com.br</a>.</p>
+
+        <h2>2. Quais dados coletamos</h2>
+        <ul>
+          <li><b>Candidaturas (Carreiras):</b> nome, e-mail, telefone, área de interesse, base, LinkedIn ou portfólio, mensagem e o currículo que você envia.</li>
+          <li><b>Contato:</b> quando você fala com a gente por WhatsApp, telefone ou e-mail, recebemos os dados que você mesmo informa nessas conversas.</li>
+          <li><b>Navegação:</b> dados de uso do site, como páginas visitadas, origem da visita, tipo de aparelho e um identificador anônimo do navegador, coletados por ferramentas de estatística.</li>
+          <li><b>Preferências:</b> o idioma escolhido fica salvo no seu próprio navegador.</li>
+        </ul>
+
+        <h2>3. Para que usamos</h2>
+        <ul>
+          <li>Candidaturas: avaliar seu perfil e falar com você sobre processos seletivos.</li>
+          <li>Contato: responder pedidos de proposta, visitas e dúvidas.</li>
+          <li>Navegação: entender como o site é usado, medir o resultado de campanhas e melhorar o site.</li>
+        </ul>
+        <p>Não vendemos dados pessoais.</p>
+
+        <h2>4. Com quem compartilhamos</h2>
+        <p>Somente com os fornecedores que fazem o site funcionar: Interago (hospedagem do site e recebimento dos formulários), Google (Google Tag Manager e estatísticas de visita), GitHub (hospedagem das fotos e vídeos) e WhatsApp, quando você escolhe falar com a gente por lá. Também podemos compartilhar dados quando a lei ou uma autoridade exigir.</p>
+
+        <h2>5. Cookies e tecnologias parecidas</h2>
+        <p>Usamos cookies e recursos do navegador de dois tipos:</p>
+        <ul>
+          <li><b>Essenciais:</b> fazem o site funcionar e guardam preferências, como o idioma.</li>
+          <li><b>Estatísticas:</b> contam visitas e mostram como o site é usado (Google e relatório de visitas do Interago), inclusive quando você chega por um anúncio.</li>
+        </ul>
+        <p>Você pode bloquear ou apagar os cookies nas configurações do seu navegador. O site continua funcionando.</p>
+
+        <h2>6. Por quanto tempo guardamos</h2>
+        <p>Pelo tempo necessário para cada finalidade acima ou pelo prazo que a lei exigir. Você pode pedir a exclusão da sua candidatura e do seu currículo a qualquer momento.</p>
+
+        <h2>7. Seus direitos</h2>
+        <p>Pela LGPD, você pode pedir a qualquer momento:</p>
+        <ul>
+          <li>a confirmação de que tratamos seus dados e o acesso a eles;</li>
+          <li>a correção de dados incompletos, errados ou desatualizados;</li>
+          <li>a anonimização, o bloqueio ou a exclusão de dados desnecessários;</li>
+          <li>a portabilidade dos dados a outro fornecedor;</li>
+          <li>a informação sobre com quem compartilhamos seus dados;</li>
+          <li>a revogação do seu consentimento.</li>
+        </ul>
+        <p>Para isso, escreva para <a href="mailto:contato@relianceport.com.br">contato@relianceport.com.br</a>. Para assuntos de candidatura, use <a href="mailto:selecao@relianceport.com.br">selecao@relianceport.com.br</a>.</p>
+
+        <h2>8. Segurança</h2>
+        <p>O site usa conexão segura (HTTPS), e o acesso aos dados recebidos fica restrito às pessoas que precisam deles para o trabalho.</p>
+
+        <h2>9. Mudanças nesta política</h2>
+        <p>Podemos atualizar este texto. A data da última atualização fica sempre no topo desta página.</p>
       </div>
     </div>
   </section>
@@ -1827,7 +1916,7 @@ button.ghost:disabled{opacity:.6;cursor:wait}
       <div><h5>Sede</h5><p><a class="ft-a" href="https://www.google.com/maps/search/?api=1&amp;query=Alameda%20Arm%C3%AAnio%20Mendes%2C%2066%20-%20Aparecida%2C%20Santos%20-%20SP%2C%2011035-260" target="_blank" rel="noopener">Alameda Armênio Mendes, 66, cj. 1702<br>Aparecida · Santos/SP<br>CEP 11035-260</a><br><a class="ft-map caps" href="https://www.google.com/maps/search/?api=1&amp;query=Alameda%20Arm%C3%AAnio%20Mendes%2C%2066%20-%20Aparecida%2C%20Santos%20-%20SP%2C%2011035-260" target="_blank" rel="noopener">Abrir no mapa →</a></p></div>
       <div><h5>Redes</h5><p><a href="#carreiras">Carreiras</a><br><a href="#sustentabilidade">Sustentabilidade</a><br><a href="https://instagram.com/relianceport" target="_blank" rel="noopener">Instagram</a><br><a href="https://linkedin.com/company/relianceport" target="_blank" rel="noopener">LinkedIn</a><br><a href="https://facebook.com/Relianceport" target="_blank" rel="noopener">Facebook</a></p></div>
     </div>
-    <div class="legal"><span>© 2026 Reliance Agenciamento e Serviços Portuários Ltda.</span><a href="#onde-estamos">Santos · Rio de Janeiro · Aracruz</a></div>
+    <div class="legal"><span>© 2026 Reliance Agenciamento e Serviços Portuários Ltda.</span><a href="#onde-estamos">Santos · Rio de Janeiro · Aracruz</a><a href="#privacidade">Política de privacidade</a></div>
   </div>
 </footer>
 
@@ -2086,7 +2175,7 @@ const EN={
 "Preencha o formulário abaixo e toque em enviar. A conversa abre no WhatsApp da Reliance com seus dados; é só anexar o PDF. Se preferir, mande por e-mail para contato@relianceport.com.br.":"Fill in the form below and tap send. The chat opens in Reliance's WhatsApp with your details; just attach the PDF. If you prefer, e-mail it to contato@relianceport.com.br.",
 "Preciso ter experiência no porto?":"Do I need port experience?","Não necessariamente. Conte o que você já fez e o que quer aprender; avaliamos cada perfil para a área escolhida.":"Not necessarily. Tell us what you've done and what you want to learn; we review each profile for the chosen area.",
 "Posso escolher mais de uma base?":"Can I choose more than one base?","Sim. No formulário, escolha \"Qualquer base\" e diga na mensagem onde prefere trabalhar.":"Yes. In the form, choose \"Any base\" and say in your message where you'd prefer to work.",
-"Meus dados ficam salvos no site?":"Is my data stored on the site?",
+"Meus dados ficam salvos no site?":"Is my data stored on the site?","Política de privacidade":"Privacy policy","LGPD · Lei nº 13.709/2018":"LGPD · Brazilian Data Protection Law","Voltar ao início":"Back to the start",
 "O terminal por dentro":"Inside the terminal","3 áreas,":"3 areas,","ÁREA 1":"AREA 1","ÁREA 2":"AREA 2","ÁREA 3":"AREA 3","CAIS":"QUAY","71.980 m²":"71,980 m²","entre o cais e a Avenida Engenheiro Augusto Barata.":"between the quay and Avenida Engenheiro Augusto Barata.","Layout ilustrativo":"Illustrative layout",
 "Área 1":"Area 1","Área 2":"Area 2","Área 3":"Area 3","41.740 m²":"41,740 m²","18.140 m²":"18,140 m²","12.100 m²":"12,100 m²","· área alfandegada":"· bonded area","· armazém geral":"· general warehouse","Total":"Total","Hoje na Área 2":"Area 2 today",
 "A Área 2 funciona como armazém geral: recebemos, guardamos e expedimos cargas nacionais e nacionalizadas, ao lado do cais e com acesso rodoviário direto. São 18.140 m² para a carga esperar o navio ou o caminhão sem sair do terminal.":"Area 2 works as a general warehouse: we receive, store and dispatch domestic and cleared cargo, next to the quay with direct road access. That's 18,140 m² where cargo can wait for the ship or the truck without leaving the terminal.",
@@ -2165,9 +2254,9 @@ const toEl=el=>{lenis?lenis.scrollTo(el,{duration:1.4}):el.scrollIntoView({behav
 
 /* ---------- views + routing ---------- */
 const views={};$$('.view').forEach(v=>views[v.dataset.view]=v);
-const chapters=['quem-somos','terminal','operacao','agenciamento'],pages=['galeria','carreiras','sustentabilidade'];
+const chapters=['quem-somos','terminal','operacao','agenciamento'],pages=['galeria','carreiras','sustentabilidade','privacidade'];
 /* old links keep working */
-const ALIAS={'trabalhe-conosco':'carreiras','sede':'onde-estamos','escritorio':'onde-estamos'};
+const ALIAS={'trabalhe-conosco':'carreiras','sede':'onde-estamos','escritorio':'onde-estamos','politica-de-privacidade':'privacidade','politicas-de-privacidade':'privacidade','lgpd':'privacidade'};
 const isPage=n=>chapters.includes(n)||pages.includes(n);
 const pageLabel=v=>v&&v.dataset.title?(v.dataset.n?`${v.dataset.n}. `:'')+v.dataset.title:'Reliance';
 let current='home',galFilter='todas';
