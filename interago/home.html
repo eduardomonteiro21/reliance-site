@@ -1028,6 +1028,23 @@ button.ghost:disabled{opacity:.6;cursor:wait}
 .pp b{font-weight:500;color:var(--ink)}
 .pp a,.pp-link{color:var(--green);text-decoration:underline;text-underline-offset:calc(3*var(--px))}
 .legal a+a{margin-left:calc(18*var(--px))}
+
+/* ---- lite: phones and touch screens ---- */
+.lite .menu-btn,.lite .lang,.lite .s-btn,.lite .top-clear .menu-btn,.lite .top-clear .lang,.lite .top-clear .s-btn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:rgba(241,239,234,.9)}
+.lite .topbar,.lite .topbar::before,.lite .menu,.lite .srch{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lite .anim [data-r]{filter:none!important;transform:translateY(12px);transition:opacity .55s ease,transform .7s var(--ease);transition-delay:0s}
+.lite .anim [data-r].in{transform:none}
+.lite .anim figure[data-r]{transform:none}
+.lite .anim figure[data-r] .tp,.lite .anim figure[data-r] .ph,.lite .anim .loc[data-r] .lp{clip-path:none!important;transition:none!important}
+.lite .slide .zoom,.lite .slide.on .zoom{transform:none!important;transition:none!important}
+.lite .cell .bg{transition:none!important}
+.lite img{-webkit-user-drag:none}
+@media(max-width:760px){
+  .liquid{min-height:58svh;padding-top:90px;padding-bottom:10px}
+  .fb-grid a,.fb-grid p,.fb-grid span{overflow-wrap:anywhere}
+  .legal a+a{margin-left:0}
+}
+@media(max-width:460px){.fb-grid{grid-template-columns:minmax(0,1fr)!important;gap:26px}}
 </style>
 <iBlock name="gtmHead"  bw="5792"/>
 </head>
@@ -1339,7 +1356,7 @@ button.ghost:disabled{opacity:.6;cursor:wait}
 
   <section class="sec">
     <div class="wrap">
-      <figure class="fig" data-r><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/still-patio-navios.jpg" alt="Pátio do terminal em direção ao cais, com guindastes e navios ao fundo" loading="lazy" data-par></div><figcaption>Do pátio ao cais em poucos metros, com acesso rodoviário direto e ferrovia ao lado.</figcaption></figure>
+      <figure class="fig" data-r><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/still-patio-navios.jpg" alt="Pátio do terminal em direção ao cais, com guindastes e navios ao fundo" loading="lazy" data-par srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/still-patio-navios.jpg 900w, https://eduardomonteiro21.github.io/reliance-site/media/still-patio-navios.jpg 1600w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Do pátio ao cais em poucos metros, com acesso rodoviário direto e ferrovia ao lado.</figcaption></figure>
     </div>
   </section>
 
@@ -1382,10 +1399,10 @@ button.ghost:disabled{opacity:.6;cursor:wait}
       <p class="say" data-r style="margin-bottom:calc(64*var(--px))">Quatro moegas ecológicas descarregam granéis com controle de pó e uma câmera em cada funil.</p>
     </div>
     <div class="drag" data-drag>
-      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/moega-r1.jpg" alt="Moega R1 operando à noite" loading="lazy"></div><figcaption>R1 · operação noturna</figcaption></figure>
-      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/moega-r2.jpg" alt="Moega R2 no cais" loading="lazy"></div><figcaption>R2 · no cais</figcaption></figure>
-      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-grab-moega.jpg" alt="Grab descarregando na moega ao lado do navio" loading="lazy"></div><figcaption>Grab e moega no costado</figcaption></figure>
-      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-moega-noite.jpg" alt="Moega operando à noite" loading="lazy"></div><figcaption>Descarga à noite</figcaption></figure>
+      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/moega-r1.jpg" alt="Moega R1 operando à noite" loading="lazy" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/moega-r1.jpg 900w, https://eduardomonteiro21.github.io/reliance-site/media/moega-r1.jpg 1600w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>R1 · operação noturna</figcaption></figure>
+      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/moega-r2.jpg" alt="Moega R2 no cais" loading="lazy" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/moega-r2.jpg 674w, https://eduardomonteiro21.github.io/reliance-site/media/moega-r2.jpg 1199w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>R2 · no cais</figcaption></figure>
+      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-grab-moega.jpg" alt="Grab descarregando na moega ao lado do navio" loading="lazy" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-grab-moega.jpg 675w, https://eduardomonteiro21.github.io/reliance-site/media/op-grab-moega.jpg 1200w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Grab e moega no costado</figcaption></figure>
+      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-moega-noite.jpg" alt="Moega operando à noite" loading="lazy" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-moega-noite.jpg 506w, https://eduardomonteiro21.github.io/reliance-site/media/op-moega-noite.jpg 898w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Descarga à noite</figcaption></figure>
     </div>
   </section>
 
@@ -1437,7 +1454,7 @@ button.ghost:disabled{opacity:.6;cursor:wait}
       <span class="label" data-r>Operação portuária</span>
       <p class="say" data-r>Operador portuário nº 215 em Santos, com equipe e equipamentos próprios.</p>
       <p class="lead" data-r style="margin-top:calc(26*var(--px))">Carregamos e descarregamos navios de carga de projeto, energia eólica, granéis sólidos e carga geral. Cada escala tem plano, equipe dedicada e acompanhamento do porão ao caminhão.</p>
-      <figure class="fig" data-r style="margin-top:clamp(calc(40*var(--px)),5vw,calc(72*var(--px)))"><div class="ph" style="aspect-ratio:16/9"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-grab-carregadeira-porao.jpg" alt="Grab e pá carregadeira trabalhando no porão do navio" loading="lazy" data-par style="object-position:50% 50%"></div><figcaption>Grab e pá carregadeira trabalhando juntos no porão.</figcaption></figure>
+      <figure class="fig" data-r style="margin-top:clamp(calc(40*var(--px)),5vw,calc(72*var(--px)))"><div class="ph" style="aspect-ratio:16/9"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-grab-carregadeira-porao.jpg" alt="Grab e pá carregadeira trabalhando no porão do navio" loading="lazy" data-par style="object-position:50% 50%" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-grab-carregadeira-porao.jpg 900w, https://eduardomonteiro21.github.io/reliance-site/media/op-grab-carregadeira-porao.jpg 1600w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Grab e pá carregadeira trabalhando juntos no porão.</figcaption></figure>
     </div>
   </section>
 
@@ -1455,7 +1472,7 @@ button.ghost:disabled{opacity:.6;cursor:wait}
   <section class="sec">
     <div class="wrap">
       <div class="sec-split">
-        <figure class="fig" data-r data-lb-group><div class="ph" style="aspect-ratio:4/3"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-porao-equipe.jpg" alt="Equipe da Reliance trabalhando no porão de um navio" loading="lazy" data-par></div><figcaption>Equipe da Reliance no porão, posicionando a carga.</figcaption></figure>
+        <figure class="fig" data-r data-lb-group><div class="ph" style="aspect-ratio:4/3"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-porao-equipe.jpg" alt="Equipe da Reliance trabalhando no porão de um navio" loading="lazy" data-par srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-porao-equipe.jpg 900w, https://eduardomonteiro21.github.io/reliance-site/media/op-porao-equipe.jpg 1600w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Equipe da Reliance no porão, posicionando a carga.</figcaption></figure>
         <div class="stack-txt">
           <span class="label" data-r>Como trabalhamos</span>
           <ol class="flow" data-r>
@@ -1473,7 +1490,7 @@ button.ghost:disabled{opacity:.6;cursor:wait}
     <div class="wrap">
       <div class="sec-head"><span class="label" data-r>O que operamos</span><h2 data-r>Quatro tipos de carga, <em class="g">a mesma equipe.</em></h2></div>
       <div class="cards" data-lb-group>
-        <figure class="card" data-r><div class="cp"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-cilindro-equipe.jpg" alt="Cilindro de grande porte posicionado no porão" loading="lazy"></div><span class="caps">Heavy lift</span><h3>Carga de projeto</h3><p>Módulos, cilindros e peças pesadas, com plano de içamento, amarração e escolta sob medida.</p></figure>
+        <figure class="card" data-r><div class="cp"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-cilindro-equipe.jpg" alt="Cilindro de grande porte posicionado no porão" loading="lazy" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-cilindro-equipe.jpg 900w, https://eduardomonteiro21.github.io/reliance-site/media/op-cilindro-equipe.jpg 1600w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><span class="caps">Heavy lift</span><h3>Carga de projeto</h3><p>Módulos, cilindros e peças pesadas, com plano de içamento, amarração e escolta sob medida.</p></figure>
         <figure class="card" data-r style="--d:.08s"><div class="cp"><img src="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-pa-eolica-liebherr.jpg" data-full="https://eduardomonteiro21.github.io/reliance-site/media/op-pa-eolica-liebherr.jpg" alt="Pá eólica içada por guindaste de cais sobre o navio" loading="lazy" style="object-position:45% 50%"></div><span class="caps">Energia</span><h3>Energia eólica</h3><p>Pás, torres e componentes de aerogeradores, do porão ao caminhão.</p></figure>
         <figure class="card" data-r><div class="cp"><img src="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-fertilizante-porao.jpg" data-full="https://eduardomonteiro21.github.io/reliance-site/media/op-fertilizante-porao.jpg" alt="Fertilizante a granel no porão" loading="lazy"></div><span class="caps">Granéis</span><h3>Granéis sólidos</h3><p>O fertilizante sai do porão com grab, cai na moega e segue para o caminhão, com pouco pó no ar.</p></figure>
         <figure class="card" data-r style="--d:.08s"><div class="cp"><img src="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-porao-amarracao.jpg" data-full="https://eduardomonteiro21.github.io/reliance-site/media/op-porao-amarracao.jpg" alt="Equipe fazendo a peação da carga no porão" loading="lazy" style="object-position:50% 60%"></div><span class="caps">Carga geral</span><h3>Carga geral</h3><p>Lingadas, paletes e volumes estivados e peados pela nossa equipe.</p></figure>
@@ -1484,15 +1501,15 @@ button.ghost:disabled{opacity:.6;cursor:wait}
   <section class="sec">
     <div class="wrap drag-head"><span class="label" data-r style="margin:0">Em operação</span><span class="caps" data-r>Arraste →</span></div>
     <div class="drag" data-drag>
-      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-lingada-ceu.jpg" alt="Lingada de carga içada pelo guindaste de bordo" loading="lazy" style="object-position:50% 58%"></div><figcaption>Lingada contra o céu</figcaption></figure>
-      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-lingada-amarela.jpg" alt="Lingada com cintas amarelas sobre o costado" loading="lazy"></div><figcaption>Lingada no costado</figcaption></figure>
-      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-icamento-carreta.jpg" alt="Carga de projeto içada da carreta para o navio" loading="lazy" style="object-position:50% 70%"></div><figcaption>Da carreta para o navio</figcaption></figure>
-      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-icamento-ceu.jpg" alt="Lingada içada entre os guindastes de bordo" loading="lazy"></div><figcaption>Guindastes de bordo</figcaption></figure>
-      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-porao-amarracao.jpg" alt="Equipe fazendo a peação da carga no porão" loading="lazy"></div><figcaption>Peação no porão</figcaption></figure>
-      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-modulo-guindastes.jpg" alt="Módulo içado entre o guindaste de bordo e o de cais" loading="lazy"></div><figcaption>Guindaste de bordo e de cais juntos</figcaption></figure>
-      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-cilindro-cais.jpg" alt="Cilindro içado no cais" loading="lazy"></div><figcaption>Içamento no cais</figcaption></figure>
-      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-baltic-jaguar-equipe.jpg" alt="Supervisor da Reliance acompanhando a operação do navio Baltic Jaguar" loading="lazy"></div><figcaption>Supervisão da operação</figcaption></figure>
-      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-noite-aerea.jpg" alt="Navio carregado à noite" loading="lazy"></div><figcaption>Carregamento noturno</figcaption></figure>
+      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-lingada-ceu.jpg" alt="Lingada de carga içada pelo guindaste de bordo" loading="lazy" style="object-position:50% 58%" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-lingada-ceu.jpg 675w, https://eduardomonteiro21.github.io/reliance-site/media/op-lingada-ceu.jpg 1086w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Lingada contra o céu</figcaption></figure>
+      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-lingada-amarela.jpg" alt="Lingada com cintas amarelas sobre o costado" loading="lazy" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-lingada-amarela.jpg 900w, https://eduardomonteiro21.github.io/reliance-site/media/op-lingada-amarela.jpg 1280w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Lingada no costado</figcaption></figure>
+      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-icamento-carreta.jpg" alt="Carga de projeto içada da carreta para o navio" loading="lazy" style="object-position:50% 70%" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-icamento-carreta.jpg 675w, https://eduardomonteiro21.github.io/reliance-site/media/op-icamento-carreta.jpg 960w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Da carreta para o navio</figcaption></figure>
+      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-icamento-ceu.jpg" alt="Lingada içada entre os guindastes de bordo" loading="lazy" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-icamento-ceu.jpg 675w, https://eduardomonteiro21.github.io/reliance-site/media/op-icamento-ceu.jpg 960w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Guindastes de bordo</figcaption></figure>
+      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-porao-amarracao.jpg" alt="Equipe fazendo a peação da carga no porão" loading="lazy" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-porao-amarracao.jpg 675w, https://eduardomonteiro21.github.io/reliance-site/media/op-porao-amarracao.jpg 960w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Peação no porão</figcaption></figure>
+      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-modulo-guindastes.jpg" alt="Módulo içado entre o guindaste de bordo e o de cais" loading="lazy" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-modulo-guindastes.jpg 900w, https://eduardomonteiro21.github.io/reliance-site/media/op-modulo-guindastes.jpg 1600w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Guindaste de bordo e de cais juntos</figcaption></figure>
+      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-cilindro-cais.jpg" alt="Cilindro içado no cais" loading="lazy" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-cilindro-cais.jpg 900w, https://eduardomonteiro21.github.io/reliance-site/media/op-cilindro-cais.jpg 1600w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Içamento no cais</figcaption></figure>
+      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-baltic-jaguar-equipe.jpg" alt="Supervisor da Reliance acompanhando a operação do navio Baltic Jaguar" loading="lazy" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-baltic-jaguar-equipe.jpg 900w, https://eduardomonteiro21.github.io/reliance-site/media/op-baltic-jaguar-equipe.jpg 1457w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Supervisão da operação</figcaption></figure>
+      <figure><div class="ph"><img src="https://eduardomonteiro21.github.io/reliance-site/media/op-noite-aerea.jpg" alt="Navio carregado à noite" loading="lazy" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-noite-aerea.jpg 675w, https://eduardomonteiro21.github.io/reliance-site/media/op-noite-aerea.jpg 960w" sizes="(max-width:760px) 75vw, 100vw" decoding="async"></div><figcaption>Carregamento noturno</figcaption></figure>
     </div>
   </section>
 
@@ -1701,7 +1718,7 @@ button.ghost:disabled{opacity:.6;cursor:wait}
 <!-- =================================== CARREIRAS =================================== -->
 <article class="view chapter" data-view="carreiras" data-title="Carreiras" hidden>
   <section class="c-hero">
-    <img src="https://eduardomonteiro21.github.io/reliance-site/media/op-baltic-jaguar-equipe.jpg" alt="Supervisor da Reliance acompanhando a operação do navio Baltic Jaguar" style="object-position:88% 50%" loading="lazy">
+    <img src="https://eduardomonteiro21.github.io/reliance-site/media/op-baltic-jaguar-equipe.jpg" alt="Supervisor da Reliance acompanhando a operação do navio Baltic Jaguar" style="object-position:88% 50%" loading="lazy" srcset="https://eduardomonteiro21.github.io/reliance-site/media/thumbs/op-baltic-jaguar-equipe.jpg 900w, https://eduardomonteiro21.github.io/reliance-site/media/op-baltic-jaguar-equipe.jpg 1457w" sizes="(max-width:760px) 75vw, 100vw" decoding="async">
     <div class="wrap">
       <h1>Carreiras</h1>
       <p>Gente que faz o porto funcionar, de dia e de noite.</p>
@@ -1935,6 +1952,8 @@ const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelect
 const root=document.documentElement;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const HOVER=matchMedia('(hover:hover) and (pointer:fine)').matches;
+/* phones and touch screens: same design, lighter effects (no smooth-scroll library, no parallax, no blur) */
+const LITE=!HOVER||innerWidth<=760;if(LITE)document.documentElement.classList.add('lite');
 if(!RM) root.classList.add('anim');
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 /* ---------- language: Portuguese lives in the HTML; English comes from this dictionary ---------- */
@@ -2256,7 +2275,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 
 /* ---------- smooth scroll ---------- */
 let lenis=null;
-if(window.Lenis&&!RM){try{lenis=new Lenis({lerp:.085,wheelMultiplier:.95});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}catch(_){lenis=null}}
+if(window.Lenis&&!RM&&!LITE){try{lenis=new Lenis({lerp:.085,wheelMultiplier:.95});const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}catch(_){lenis=null}}
 const toTop=()=>{lenis?lenis.scrollTo(0,{immediate:true}):window.scrollTo(0,0)};
 const toEl=el=>{lenis?lenis.scrollTo(el,{duration:1.4}):el.scrollIntoView({behavior:RM?'auto':'smooth'})};
 
@@ -2376,7 +2395,8 @@ function buildLiquid(sec){
 }
 function liquidFrame(t){
   for(const st of liq){
-    if(!st.vis||st.sec.closest('.view').hidden)continue;
+    if(!st.vis||st.done||st.sec.closest('.view').hidden)continue;
+    if(LITE&&(!st.grow||t-st.grow>1700))st.done=true;
     const r=st.sec.getBoundingClientRect(),prog=clamp(-r.top/(r.height||1),-.2,1);
     const g=st.grow?clamp((t-st.grow)/1600):1,ge=1-Math.pow(1-g,3);
     SEEDS.forEach((s,i)=>{
@@ -2442,8 +2462,8 @@ function frame(t){
   }
   const moved=y!==lastPY||current!==lastPV;lastPY=y;lastPV=current;
   if(!RM){
-    if(moved&&current==='home'&&y<vh*1.1)slides.forEach(s=>{$('.zoom',s).style.translate=`0 ${y*.35}px`});
-    if(moved&&(current!=='home'||y<vh*3))$$('[data-par]',views[current]).forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=(r.top+r.height/2-vh/2)/vh;img.style.transform=`translate3d(0,${p*-7}%,0)`});
+    if(moved&&!LITE&&current==='home'&&y<vh*1.1)slides.forEach(s=>{$('.zoom',s).style.translate=`0 ${y*.35}px`});
+    if(moved&&!LITE&&(current!=='home'||y<vh*3))$$('[data-par]',views[current]).forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=(r.top+r.height/2-vh/2)/vh;img.style.transform=`translate3d(0,${p*-7}%,0)`});
     if(t-lastLiq>=(HOVER?16:32)){lastLiq=t;liquidFrame(t)}
   }
   tickBases(dt);
@@ -2771,7 +2791,7 @@ const bx=$('[data-bases]'),B_DUR=7000;let bI=0,bEl=0,bAuto=!RM,bVis=false,bHover
 let renderBase=()=>{},showBase=()=>{};
 if(bx){
   const stage=$('.b-stage',bx),insetBox=$('.b-inset',bx),inset=$('img',insetBox),tabs=$$('.b-tabs button',bx),bars=$$('.b-tabs .bar',bx),pins=$$('.pin',bx),info=$('.b-info',bx);
-  BASES.forEach(b=>{const im=new Image();im.className='b-main';im.loading='lazy';im.src=`https://eduardomonteiro21.github.io/reliance-site/media/${b.img}.jpg`;im.alt=b.photo;stage.prepend(im);b.el=im});
+  BASES.forEach(b=>{const im=new Image();im.className='b-main';im.loading='lazy';im.src=`https://eduardomonteiro21.github.io/reliance-site/media/${LITE?'thumbs/':''}${b.img}.jpg`;im.alt=b.photo;stage.prepend(im);b.el=im});
   renderBase=()=>{const b=BASES[bI];
     $('.b-city',bx).textContent=b.city;$('.b-photo',bx).textContent=t(b.photo);
     $('.addr',info).textContent=b.addr;$('.what',info).textContent=t(b.what);
