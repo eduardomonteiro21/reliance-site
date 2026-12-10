@@ -2,6 +2,7 @@
 <iExtension name="SEO" extension="3"/>
 <script>document.querySelectorAll('base').forEach(function(b){b.parentNode.removeChild(b)});</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>window.__errs=[];addEventListener('error',function(e){var t=e.target;__errs.push(t&&t!==window&&(t.src||t.currentSrc)?'load-fail '+(t.currentSrc||t.src).split('/').slice(-2).join('/'):'js '+(e.message||'')+' @'+String(e.filename||'').split('/').pop()+':'+(e.lineno||''))},true);addEventListener('unhandledrejection',function(e){__errs.push('rej '+String(e.reason).slice(0,80))});</script>
 <meta name="theme-color" content="#0E2816">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2985,6 +2986,15 @@ else{
   if(el)setTimeout(()=>{lenis?lenis.scrollTo(el,{immediate:true,offset:-88*PXK()}):el.scrollIntoView()},80);
 }
 })();
+</script>
+<script>
+/* support: open relianceport.com.br/#diag to see a short report (images that failed, script errors) */
+(function(){function show(){if(location.hash.indexOf('diag')<0)return;var im=[].slice.call(document.images),ok=0,bad=[],pend=0;im.forEach(function(i){if(!i.currentSrc&&!i.src)return;if(i.complete&&i.naturalWidth>0)ok++;else if(i.complete)bad.push((i.currentSrc||i.src).split('/').slice(-2).join('/'));else pend++});
+var cells=[].slice.call(document.querySelectorAll('.cell .bg img')).map(function(i){var r=i.getBoundingClientRect();return (i.currentSrc||'').split('/').pop()+' '+i.naturalWidth+'px '+Math.round(r.width)+'x'+Math.round(r.height)+(i.complete?'':' (loading)')});
+var d=document.createElement('pre');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;max-height:60vh;overflow:auto;background:#0E2816;color:#fff;font:11px/1.4 monospace;padding:10px;border-radius:8px;white-space:pre-wrap';
+d.textContent=['UA '+navigator.userAgent.slice(0,140),'vw '+innerWidth+'x'+innerHeight+' dpr '+devicePixelRatio+' IO '+('IntersectionObserver' in window),'imgs ok '+ok+' failed '+bad.length+' pending '+pend,'failed: '+bad.slice(0,8).join(', '),'cells: '+cells.join(' | '),'errors: '+(window.__errs||[]).slice(0,10).join(' | ')].join('
+');document.body.appendChild(d)}
+addEventListener('load',function(){setTimeout(show,4000)});addEventListener('hashchange',function(){setTimeout(show,500)})})();
 </script>
 <script src="https://app.interago.com.br/App/Extensions/1/tag/visits2.js" data-visit="T2JYRHRld1ZmS0hrQUpwMjVKOFREdz09"></script>
 <script>
