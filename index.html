@@ -1753,16 +1753,21 @@ button.ghost:disabled{opacity:.6;cursor:wait}
 
   <section class="sec" id="areas">
     <div class="wrap">
-      <div class="drag-head"><span class="label" data-r style="margin:0">Onde você pode atuar</span><span class="caps" data-r>8 áreas</span></div>
-      <p class="lead" data-r style="margin-bottom:calc(48*var(--px))">Escolha uma área e envie seu currículo. Nossa equipe analisa cada perfil e entra em contato.</p>
+      <div class="drag-head"><span class="label" data-r style="margin:0">Onde você pode atuar</span><span class="caps" data-r>12 áreas</span></div>
+      <p class="lead" data-r style="margin-bottom:calc(48*var(--px))">Escolha a área e a função e envie seu currículo. Nossa equipe analisa cada perfil e entra em contato.</p>
       <ul class="jobs">
         <li data-r><h4>Agenciamento marítimo</h4><p>Atendimento a navios, armadores e autoridades durante a escala.</p><span class="caps where">Santos · Rio · Aracruz</span><button class="pick caps" type="button" data-area="Agenciamento marítimo">Candidatar</button></li>
         <li data-r><h4>Operação portuária</h4><p>Cais e porão: descarga, içamentos e segurança da operação.</p><span class="caps where">Santos</span><button class="pick caps" type="button" data-area="Operação portuária">Candidatar</button></li>
-        <li data-r><h4>Terminal</h4><p>Pátio, armazém, portaria e controle de acesso.</p><span class="caps where">Cais do Saboó</span><button class="pick caps" type="button" data-area="Terminal">Candidatar</button></li>
-        <li data-r><h4>Logística</h4><p>Planejamento de cargas, documentos e transporte em terra.</p><span class="caps where">Santos</span><button class="pick caps" type="button" data-area="Logística">Candidatar</button></li>
-        <li data-r><h4>Administrativo e financeiro</h4><p>Faturamento, contratos e o suporte que mantém tudo em dia.</p><span class="caps where">Santos</span><button class="pick caps" type="button" data-area="Administrativo e financeiro">Candidatar</button></li>
-        <li data-r><h4>Comercial</h4><p>Clientes, propostas e novos negócios.</p><span class="caps where">Santos</span><button class="pick caps" type="button" data-area="Comercial">Candidatar</button></li>
+        <li data-r><h4>Terminal e armazém</h4><p>Pátio, armazém geral, portaria e segurança patrimonial.</p><span class="caps where">Cais do Saboó</span><button class="pick caps" type="button" data-area="Terminal e armazém">Candidatar</button></li>
+        <li data-r><h4>Documentação</h4><p>Documentos da escala, da carga e das autoridades.</p><span class="caps where">Santos</span><button class="pick caps" type="button" data-area="Documentação">Candidatar</button></li>
+        <li data-r><h4>Administrativo</h4><p>Recepção, diretoria, serviços gerais e o suporte do dia a dia.</p><span class="caps where">Santos</span><button class="pick caps" type="button" data-area="Administrativo">Candidatar</button></li>
+        <li data-r><h4>Financeiro</h4><p>Custeio, contas e controle financeiro da empresa.</p><span class="caps where">Santos</span><button class="pick caps" type="button" data-area="Financeiro">Candidatar</button></li>
+        <li data-r><h4>Suprimentos</h4><p>Compras e materiais para a operação e o escritório.</p><span class="caps where">Santos</span><button class="pick caps" type="button" data-area="Suprimentos">Candidatar</button></li>
+        <li data-r><h4>Recursos humanos</h4><p>Pessoas, seleção e as rotinas de RH.</p><span class="caps where">Santos</span><button class="pick caps" type="button" data-area="Recursos humanos">Candidatar</button></li>
+        <li data-r><h4>Comercial e projetos</h4><p>Clientes, propostas, projetos e novos negócios.</p><span class="caps where">Santos</span><button class="pick caps" type="button" data-area="Comercial e projetos">Candidatar</button></li>
         <li data-r><h4>Tecnologia</h4><p>Sistemas, dados e infraestrutura da operação.</p><span class="caps where">Santos</span><button class="pick caps" type="button" data-area="Tecnologia">Candidatar</button></li>
+        <li data-r><h4>Manutenção</h4><p>Equipamentos, elétrica e mecânica de terminal e operação.</p><span class="caps where">Santos</span><button class="pick caps" type="button" data-area="Manutenção">Candidatar</button></li>
+        <li data-r><h4>Segurança do trabalho</h4><p>Prevenção e segurança em cada operação.</p><span class="caps where">Santos</span><button class="pick caps" type="button" data-area="Segurança do trabalho">Candidatar</button></li>
         <li data-r><h4>Outra área</h4><p>Não achou a sua? Conte o que você faz de melhor.</p><span class="caps where">Todas as bases</span><button class="pick caps" type="button" data-area="Outra área">Candidatar</button></li>
       </ul>
     </div>
@@ -1772,7 +1777,7 @@ button.ghost:disabled{opacity:.6;cursor:wait}
     <div class="wrap">
       <span class="label" data-r>Como se candidatar</span>
       <div class="steps">
-        <div data-r><span class="caps g">1</span><b>Escolha a área</b><p>Veja onde o seu perfil se encaixa.</p></div>
+        <div data-r><span class="caps g">1</span><b>Escolha a área e a função</b><p>Veja onde o seu perfil se encaixa.</p></div>
         <div data-r style="--d:.1s"><span class="caps g">2</span><b>Envie o currículo</b><p>Preencha o formulário e anexe o currículo. Ele chega direto na equipe de seleção.</p></div>
         <div data-r style="--d:.2s"><span class="caps g">3</span><b>Conversamos</b><p>Nossa equipe analisa o seu perfil e entra em contato.</p></div>
       </div>
@@ -1807,7 +1812,10 @@ button.ghost:disabled{opacity:.6;cursor:wait}
           <label for="c-email">E-mail *<input id="c-email" name="email" type="email" autocomplete="email" required></label>
           <label for="c-tel">Telefone / WhatsApp<input id="c-tel" name="telefone" type="tel" autocomplete="tel"></label>
           <label for="c-area">Área de interesse *
-            <select id="c-area"><option value="">Selecione</option><option value="Agenciamento marítimo">Agenciamento marítimo</option><option value="Operação portuária">Operação portuária</option><option value="Terminal">Terminal</option><option value="Logística">Logística</option><option value="Administrativo e financeiro">Administrativo e financeiro</option><option value="Comercial">Comercial</option><option value="Tecnologia">Tecnologia</option><option value="Outra área">Outra área</option></select>
+            <select id="c-area" name="area"><option value="">Selecione</option><option value="Agenciamento marítimo">Agenciamento marítimo</option><option value="Operação portuária">Operação portuária</option><option value="Terminal e armazém">Terminal e armazém</option><option value="Documentação">Documentação</option><option value="Administrativo">Administrativo</option><option value="Financeiro">Financeiro</option><option value="Suprimentos">Suprimentos</option><option value="Recursos humanos">Recursos humanos</option><option value="Comercial e projetos">Comercial e projetos</option><option value="Tecnologia">Tecnologia</option><option value="Manutenção">Manutenção</option><option value="Segurança do trabalho">Segurança do trabalho</option><option value="Outra área">Outra área</option></select>
+          </label>
+          <label for="c-funcao">Função *
+            <select id="c-funcao" name="funcao" disabled><option value="">Escolha a área primeiro</option></select>
           </label>
           <label for="c-base">Onde quer trabalhar
             <select id="c-base"><option value="qualquer">Qualquer base</option><option value="santos">Santos · Sede</option><option value="saboo">Santos · Relianceport Terminals</option><option value="rio">Rio de Janeiro/RJ</option><option value="aracruz">Aracruz/ES</option></select>
@@ -1827,9 +1835,9 @@ button.ghost:disabled{opacity:.6;cursor:wait}
         <div id="ap-bridge" hidden aria-hidden="true" data-noi18n>
           <input type="hidden" id="ap-origem" name="origem" value="Novo contato! - Candidatura pelo site (Carreiras) - Reliance">
           <input type="hidden" id="ap-nome" name="nome"><input type="hidden" id="ap-tel" name="telefone"><input type="hidden" id="ap-email" name="email">
-          <input type="hidden" id="ap-area" name="area"><input type="hidden" id="ap-base" name="base"><input type="hidden" id="ap-link" name="linkedin">
+          <input type="hidden" id="ap-area" name="area"><input type="hidden" id="ap-funcao" name="funcao"><input type="hidden" id="ap-base" name="base"><input type="hidden" id="ap-link" name="linkedin">
           <input type="hidden" id="ap-msg" name="mensagem"><input type="hidden" id="ap-arq" name="arquivo"><input type="hidden" id="ap-file" name="file64_0">
-          <a id="ap-send" idata="ap-origem, ap-nome, ap-tel, ap-email, ap-area, ap-base, ap-link, ap-msg, ap-arq, ap-file" tabindex="-1"></a>
+          <a id="ap-send" idata="ap-origem, ap-nome, ap-tel, ap-email, ap-area, ap-funcao, ap-base, ap-link, ap-msg, ap-arq, ap-file" tabindex="-1"></a>
         </div>
       </div>
     </div>
@@ -2194,7 +2202,7 @@ const EN={
 "Preencha o formulário abaixo e toque em enviar. A conversa abre no WhatsApp da Reliance com seus dados; é só anexar o PDF. Se preferir, mande por e-mail para contato@relianceport.com.br.":"Fill in the form below and tap send. The chat opens in Reliance's WhatsApp with your details; just attach the PDF. If you prefer, e-mail it to contato@relianceport.com.br.",
 "Preciso ter experiência no porto?":"Do I need port experience?","Não necessariamente. Conte o que você já fez e o que quer aprender; avaliamos cada perfil para a área escolhida.":"Not necessarily. Tell us what you've done and what you want to learn; we review each profile for the chosen area.",
 "Posso escolher mais de uma base?":"Can I choose more than one base?","Sim. No formulário, escolha \"Qualquer base\" e diga na mensagem onde prefere trabalhar.":"Yes. In the form, choose \"Any base\" and say in your message where you'd prefer to work.",
-"Meus dados ficam salvos no site?":"Is my data stored on the site?","Política de privacidade":"Privacy policy","LGPD · Lei nº 13.709/2018":"LGPD · Brazilian Data Protection Law","Voltar ao início":"Back to the start",
+"Meus dados ficam salvos no site?":"Is my data stored on the site?","Função *":"Role *","Escolha a área primeiro":"Choose the area first","Escolha a função.":"Please choose a role.","12 áreas":"12 areas","Escolha a área e a função e envie seu currículo. Nossa equipe analisa cada perfil e entra em contato.":"Choose the area and role and send your résumé. Our team reviews every profile and gets in touch.","Escolha a área e a função":"Choose the area and role","Agenciamento marítimo":"Ship agency","Operação portuária":"Port operations","Terminal e armazém":"Terminal and warehouse","Documentação":"Documentation","Administrativo":"Administration","Financeiro":"Finance","Suprimentos":"Procurement","Recursos humanos":"Human resources","Comercial e projetos":"Sales and projects","Tecnologia":"Technology","Manutenção":"Maintenance","Segurança do trabalho":"Occupational safety","Outra área":"Other area","Pátio, armazém geral, portaria e segurança patrimonial.":"Yard, general warehouse, gate and asset security.","Documentos da escala, da carga e das autoridades.":"Port call, cargo and authority paperwork.","Recepção, diretoria, serviços gerais e o suporte do dia a dia.":"Reception, executive support, general services and day-to-day support.","Custeio, contas e controle financeiro da empresa.":"Costing, accounts and the company’s financial control.","Compras e materiais para a operação e o escritório.":"Purchasing and supplies for operations and the office.","Pessoas, seleção e as rotinas de RH.":"People, recruiting and HR routines.","Clientes, propostas, projetos e novos negócios.":"Clients, proposals, projects and new business.","Equipamentos, elétrica e mecânica de terminal e operação.":"Equipment, electrical and mechanical work for the terminal and operations.","Prevenção e segurança em cada operação.":"Prevention and safety in every operation.","Assistente de Agenciamento Marítimo":"Ship Agency Assistant","Coordenador(a) de Agenciamento Marítimo":"Ship Agency Coordinator","Gerente de Agenciamento Brasil":"Ship Agency Manager, Brazil","Auxiliar Operacional":"Operations Aide","Assistente Operacional":"Operations Assistant","Líder de Turno":"Shift Leader","Supervisor(a) Operacional":"Operational Supervisor","Supervisor(a) de Operações":"Operations Supervisor","Coordenador(a) Operacional":"Operations Coordinator","Motorista":"Driver","Coordenador(a) de Armazéns Gerais":"General Warehouse Coordinator","Inspetor(a) Patrimonial":"Asset Security Inspector","Assistente de Documentação":"Documentation Assistant","Analista de Documentação":"Documentation Analyst","Supervisor(a) de Documentação":"Documentation Supervisor","Coordenador(a) de Documentação":"Documentation Coordinator","Auxiliar Administrativo":"Administrative Aide","Assistente Administrativo / Recepção":"Administrative Assistant / Reception","Auxiliar de Serviços Gerais":"General Services Aide","Assessor(a) de Diretoria":"Executive Assistant to the Board","Assessor(a) de Diretoria Pleno":"Executive Assistant to the Board (mid-level)","Coordenador(a) Administrativo(a)":"Administrative Coordinator","Gerente Administrativo(a)":"Administrative Manager","Assistente Financeiro(a)":"Finance Assistant","Analista de Custeio":"Cost Analyst","Coordenador(a) de Custeio":"Cost Coordinator","Auxiliar de Suprimentos":"Procurement Aide","Assistente de Suprimentos":"Procurement Assistant","Analista de Suprimentos":"Procurement Analyst","Assistente de RH":"HR Assistant","Supervisor(a) de RH":"HR Supervisor","Executivo(a) de Vendas":"Sales Executive","Analista de Projetos":"Project Analyst","Gerente de Projetos":"Project Manager","Gerente de Novos Negócios":"New Business Manager","Analista de T.I.":"IT Analyst","Eletricista":"Electrician","Mecânico(a)":"Mechanic","Supervisor(a) de Manutenção":"Maintenance Supervisor","Técnico(a) de Segurança do Trabalho":"Occupational Safety Technician","Supervisor(a) de Segurança do Trabalho":"Occupational Safety Supervisor","Outra função":"Other role","Política de privacidade":"Privacy policy","LGPD · Lei nº 13.709/2018":"LGPD · Brazilian Data Protection Law","Voltar ao início":"Back to the start",
 "O terminal por dentro":"Inside the terminal","3 áreas,":"3 areas,","ÁREA 1":"AREA 1","ÁREA 2":"AREA 2","ÁREA 3":"AREA 3","CAIS":"QUAY","71.980 m²":"71,980 m²","entre o cais e a Avenida Engenheiro Augusto Barata.":"between the quay and Avenida Engenheiro Augusto Barata.","Layout ilustrativo":"Illustrative layout",
 "Área 1":"Area 1","Área 2":"Area 2","Área 3":"Area 3","41.740 m²":"41,740 m²","18.140 m²":"18,140 m²","12.100 m²":"12,100 m²","· área alfandegada":"· bonded area","· armazém geral":"· general warehouse","Total":"Total","Hoje na Área 2":"Area 2 today",
 "A Área 2 funciona como armazém geral: recebemos, guardamos e expedimos cargas nacionais e nacionalizadas, ao lado do cais e com acesso rodoviário direto. São 18.140 m² para a carga esperar o navio ou o caminhão sem sair do terminal.":"Area 2 works as a general warehouse: we receive, store and dispatch domestic and cleared cargo, next to the quay with direct road access. That's 18,140 m² where cargo can wait for the ship or the truck without leaving the terminal.",
@@ -2706,6 +2714,11 @@ lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-lbx;if(M
 /* ---------- careers: application with résumé, sent straight to the selection team ---------- */
 const apF=$('#apply-form'),apGo=$('#apply-go'),apMsg=$('#apply-msg'),apArea=$('#c-area'),cvIn=$('#c-cv'),cvDrop=$('#cv-drop'),cvName=$('#cv-name');
 const CV_MAX=5*1024*1024,CV_OK=/\.(pdf|docx?)$/i;
+const FUNCS={"Agenciamento marítimo": ["Assistente de Agenciamento Marítimo", "Coordenador(a) de Agenciamento Marítimo", "Gerente de Agenciamento Brasil"], "Operação portuária": ["Auxiliar Operacional", "Assistente Operacional", "Líder de Turno", "Supervisor(a) Operacional", "Supervisor(a) de Operações", "Coordenador(a) Operacional", "Motorista"], "Terminal e armazém": ["Coordenador(a) de Armazéns Gerais", "Inspetor(a) Patrimonial"], "Documentação": ["Assistente de Documentação", "Analista de Documentação", "Supervisor(a) de Documentação", "Coordenador(a) de Documentação"], "Administrativo": ["Auxiliar Administrativo", "Assistente Administrativo / Recepção", "Auxiliar de Serviços Gerais", "Assessor(a) de Diretoria", "Assessor(a) de Diretoria Pleno", "Coordenador(a) Administrativo(a)", "Gerente Administrativo(a)"], "Financeiro": ["Assistente Financeiro(a)", "Analista de Custeio", "Coordenador(a) de Custeio"], "Suprimentos": ["Auxiliar de Suprimentos", "Assistente de Suprimentos", "Analista de Suprimentos"], "Recursos humanos": ["Assistente de RH", "Supervisor(a) de RH"], "Comercial e projetos": ["Executivo(a) de Vendas", "Analista de Projetos", "Gerente de Projetos", "Gerente de Novos Negócios"], "Tecnologia": ["Analista de T.I."], "Manutenção": ["Eletricista", "Mecânico(a)", "Supervisor(a) de Manutenção"], "Segurança do trabalho": ["Técnico(a) de Segurança do Trabalho", "Supervisor(a) de Segurança do Trabalho"], "Outra área": ["Outra função"]},apFn=$('#c-funcao');
+function renderFuncs(){const a=apArea.value,keep=apFn.value,list=FUNCS[a]||[];
+  apFn.innerHTML=list.length?(list.length>1?`<option value="">${t('Selecione')}</option>`:'')+list.map(f=>`<option value="${f}">${t(f)}</option>`).join(''):`<option value="">${t('Escolha a área primeiro')}</option>`;
+  apFn.disabled=!list.length;if(list.includes(keep))apFn.value=keep}
+apArea.addEventListener('change',()=>{renderFuncs();apArea.classList.remove('err')});
 let cvFile=null;
 function cvSet(f){
   cvFile=null;cvDrop.classList.remove('has','bad');cvName.textContent='';
@@ -2721,7 +2734,7 @@ cvDrop.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer&&e.
 apF.addEventListener('input',e=>{if(e.target!==cvIn)apMsg.textContent='';e.target.classList&&e.target.classList.remove('err')});
 function applyData(){
   const v=id=>($('#'+id).value||'').trim(),sel=id=>{const x=$('#'+id);return x.value?x.options[x.selectedIndex].text:''};
-  return {nome:v('c-nome'),email:v('c-email'),telefone:v('c-tel'),area:sel('c-area'),base:sel('c-base'),link:v('c-link'),mensagem:v('c-msg'),arquivo:cvFile};
+  return {nome:v('c-nome'),email:v('c-email'),telefone:v('c-tel'),area:$('#c-area').value,funcao:$('#c-funcao').value,base:sel('c-base'),link:v('c-link'),mensagem:v('c-msg'),arquivo:cvFile};
 }
 apF.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -2729,6 +2742,7 @@ apF.addEventListener('submit',async e=>{
   if(!d.nome){miss='#c-nome';msg=t('Preencha seu nome.')}
   else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){miss='#c-email';msg=t('Informe um e-mail válido para a resposta.')}
   else if(!apArea.value){miss='#c-area';msg=t('Escolha a área de interesse.')}
+  else if(!apFn.value){miss='#c-funcao';msg=t('Escolha a função.')}
   else if(!cvFile){miss='#c-cv';msg=t('Anexe seu currículo em PDF ou Word.');cvDrop.classList.add('bad')}
   else if(!$('#c-ok').checked){miss='#c-ok';msg=t('Marque a autorização para enviar.')}
   if(miss){apMsg.textContent=msg;const el=$(miss);if(el.classList&&miss!=='#c-cv')el.classList.add('err');(miss==='#c-cv'?$('.cv-box'):el).focus&&(miss==='#c-cv'?cvDrop.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'}):el.focus());return}
@@ -2738,14 +2752,14 @@ apF.addEventListener('submit',async e=>{
   const label=apGo.textContent;apGo.disabled=true;apGo.textContent=t('Enviando…');apMsg.textContent='';
   try{
     await window.relianceSendApplication(d);
-    apF.reset();cvSet(null);apF.classList.add('sent');
+    apF.reset();cvSet(null);renderFuncs();apF.classList.add('sent');
     apMsg.textContent=t('Candidatura enviada! Nossa equipe de seleção vai analisar seu perfil e entrar em contato.');
   }catch(_){
     apMsg.textContent=t('Não foi possível enviar agora. Tente de novo ou mande para selecao@relianceport.com.br.');
   }finally{apGo.disabled=false;apGo.textContent=label}
 });
 $$('.pick').forEach(b=>b.addEventListener('click',()=>{
-  apArea.value=b.dataset.area;apArea.classList.remove('err');
+  apArea.value=b.dataset.area;apArea.classList.remove('err');renderFuncs();
   const tg=$('#candidatura');lenis?lenis.scrollTo(tg,{duration:1.3,offset:-88*PXK()}):tg.scrollIntoView({behavior:RM?'auto':'smooth'});
   setTimeout(()=>$('#c-nome').focus({preventScroll:true}),1300);
 }));
@@ -2980,7 +2994,7 @@ function PXK(){return innerWidth>=1024?Math.min(1,Math.max(.76,innerWidth/1920))
 function refreshChrome(){
   chrome();
   mBtn.setAttribute('aria-label',t(root.classList.contains('menu-open')?'Fechar menu':'Abrir menu'));
-  compose();renderBase();
+  compose();renderBase();if(typeof renderFuncs==='function')renderFuncs();
   if(srchOpen){IDX=buildIndex();renderRes(sQ.value)}
 }
 collectI18n();
