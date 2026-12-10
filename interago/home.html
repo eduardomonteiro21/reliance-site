@@ -2146,7 +2146,8 @@ const px=innerWidth*Math.min(devicePixelRatio||1,2),slow=navigator.connection&&n
 const tall=matchMedia('(max-aspect-ratio: 4/5)').matches;
 const srcs=slow?['https://eduardomonteiro21.github.io/reliance-site/media/capa-sd.mp4','https://eduardomonteiro21.github.io/reliance-site/media/capa-hd.mp4']:tall?['https://eduardomonteiro21.github.io/reliance-site/media/capa-m.mp4','https://eduardomonteiro21.github.io/reliance-site/media/capa-sd.mp4']:['https://eduardomonteiro21.github.io/reliance-site/media/capa-hd.mp4','https://eduardomonteiro21.github.io/reliance-site/media/capa-sd.mp4'];
 vid.poster=tall?'https://eduardomonteiro21.github.io/reliance-site/media/capa-poster-m.jpg':'https://eduardomonteiro21.github.io/reliance-site/media/capa-poster.jpg';
-let si=0;vid.src=srcs[0];
+let si=0,vStarted=false;const startVid=()=>{if(vStarted)return;vStarted=true;vid.src=srcs[0];tryPlay()};
+document.readyState==='complete'?setTimeout(startVid,150):addEventListener('load',()=>setTimeout(startVid,150),{once:true});setTimeout(startVid,2500);
 vid.addEventListener('error',()=>{if(++si<srcs.length){vid.src=srcs[si];tryPlay()}});
 vid.addEventListener('playing',()=>{$('.hero .poster').style.opacity=0},{once:true});
 const tryPlay=()=>{const p=vid.play();if(p&&p.catch)p.catch(()=>{})};
@@ -2159,7 +2160,8 @@ const loadSrc=img=>{if(img&&img.dataset.src){img.src=img.dataset.src;img.removeA
 const loadSlides=()=>$$('.hero img[data-src]').forEach(loadSrc);
 addEventListener('load',()=>setTimeout(loadSlides,800),{once:true});setTimeout(loadSlides,5000);
 new MutationObserver(ms=>ms.forEach(m=>{if(m.target.classList&&m.target.classList.contains('on'))loadSrc(m.target.querySelector('img[data-src]'))})).observe($('.hero'),{subtree:true,attributes:true,attributeFilter:['class']});
-const bgs=$$('[data-bg]');const setBg=el=>{el.style.backgroundImage='url('+el.dataset.bg+')';el.removeAttribute('data-bg')};
+const BG_SMALL=innerWidth*Math.min(devicePixelRatio||1,2)<=1100;const bgSrc=u=>BG_SMALL&&/media\/[^/]+\.jpg$/.test(u)?u.replace(/media\/([^/]+)$/,'https://eduardomonteiro21.github.io/reliance-site/media/thumbs/$1'):u;
+const bgs=$$('[data-bg]');const setBg=el=>{el.style.backgroundImage='url('+bgSrc(el.dataset.bg)+')';el.removeAttribute('data-bg')};
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setBg(e.target);io.unobserve(e.target)}}),{rootMargin:'250px 0px'});bgs.forEach(el=>io.observe(el))}else bgs.forEach(setBg);
 
 /* ---------- smooth scroll ---------- */
@@ -2332,7 +2334,7 @@ hero.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=
 layoutArc();addEventListener('resize',layoutArc);
 
 /* ---------- frame loop: carousel timer, parallax, liquid, reading progress ---------- */
-const chProg=$('.ch-prog');let topClear=null,compact=null;
+const chProg=$('.ch-prog');let topClear=null,compact=null,lastPY=-1,lastPV=null,lastLiq=0;
 function frame(t){
   const dt=lastT?Math.min(t-lastT,100):0;lastT=t;
   const y=lenis?lenis.scroll:scrollY,vh=innerHeight;
@@ -2348,10 +2350,11 @@ function frame(t){
     const[x,yy]=pt(theta);ring.setAttribute('transform',`translate(${x.toFixed(1)} ${yy.toFixed(1)})`);
     prog.setAttribute('stroke-dashoffset',(CIRC*(1-clamp(elapsed/DUR))).toFixed(1));
   }
+  const moved=y!==lastPY||current!==lastPV;lastPY=y;lastPV=current;
   if(!RM){
-    if(current==='home'&&y<vh*1.1)slides.forEach(s=>{$('.zoom',s).style.translate=`0 ${y*.35}px`});
-    if(current!=='home'||y<vh*3)$$('[data-par]',views[current]).forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=(r.top+r.height/2-vh/2)/vh;img.style.transform=`translate3d(0,${p*-7}%,0)`});
-    liquidFrame(t);
+    if(moved&&current==='home'&&y<vh*1.1)slides.forEach(s=>{$('.zoom',s).style.translate=`0 ${y*.35}px`});
+    if(moved&&(current!=='home'||y<vh*3))$$('[data-par]',views[current]).forEach(img=>{const r=img.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=(r.top+r.height/2-vh/2)/vh;img.style.transform=`translate3d(0,${p*-7}%,0)`});
+    if(t-lastLiq>=(HOVER?16:32)){lastLiq=t;liquidFrame(t)}
   }
   tickBases(dt);
   requestAnimationFrame(frame);
@@ -2366,7 +2369,7 @@ if(HOVER&&!RM){
   },{passive:true});
   document.addEventListener('pointerover',e=>c.classList.toggle('big',!!e.target.closest('a,button,.dot,.cell,[data-drag]')));
   document.addEventListener('pointerleave',()=>{mx=my=-100});
-  (function loop(){cx+=(mx-cx)*.32;cy+=(my-cy)*.32;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(loop)})();
+  (function loop(){if(Math.abs(mx-cx)+Math.abs(my-cy)>.15){cx+=(mx-cx)*.32;cy+=(my-cy)*.32;c.style.transform=`translate3d(${cx}px,${cy}px,0)`}requestAnimationFrame(loop)})();
 }
 
 /* ---------- menu ---------- */
@@ -2840,28 +2843,25 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&srchOpen)closeSearch();if(e.
 try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('sample').then(s=>{if(s){sampleFn=s;srch.classList.add('has-ai')}}).catch(()=>{})}catch(_){}
 
 /* ---------- pages ready before the click ----------
-   Once the home page has settled, the pictures of every page are fetched quietly in the background,
-   one or two at a time, so a page opens complete instead of filling in. A page whose link is
-   pointed at or touched jumps to the front of the line. Data saver and very slow connections only
-   get the first pictures of each page. */
+   After the home page settles, the first pictures of each page are fetched quietly, one or two at a time.
+   A page whose link is pointed at or touched gets its first pictures right away. Phones fetch less,
+   and data saver or slow connections fetch only on intent. Nothing is held in memory after loading. */
 (()=>{
-  const net=navigator.connection||{},lean=!!net.saveData||/(^|-)2g$/.test(net.effectiveType||'');
-  const done=new Set(),keep=[],queue=[];let active=0;
-  const urlsOf=v=>{if(!v)return[];const u=[];
+  const net=navigator.connection||{},slow=!!net.saveData||/(^|-)(2g|3g)$/.test(net.effectiveType||''),touch=!HOVER;
+  const done=new Set(),queue=[];let active=0;const MAX=touch?1:2;
+  const urlsOf=(v,n)=>{if(!v)return[];const u=[];
     $$('img',v).forEach(i=>{const x=i.getAttribute('src')||i.dataset.src;if(x&&!/\.svg$/.test(x))u.push(x)});
-    $$('[data-bg]',v).forEach(e=>u.push(e.dataset.bg));return u};
-  const pump=()=>{while(active<2&&queue.length){const url=queue.shift();if(done.has(url))continue;done.add(url);active++;
-    const im=new Image();im.decoding='async';const fin=()=>{active--;pump()};im.onload=fin;im.onerror=fin;im.src=url;keep.push(im)}};
+    $$('[data-bg]',v).forEach(e=>u.push(bgSrc(e.dataset.bg)));return u.slice(0,n)};
+  const pump=()=>{while(active<MAX&&queue.length){const url=queue.shift();if(done.has(url))continue;done.add(url);active++;
+    let im=new Image();im.decoding='async';const fin=()=>{active--;im.onload=im.onerror=null;im=null;pump()};im.onload=fin;im.onerror=fin;im.src=url}};
   const add=(urls,front)=>{urls=urls.filter(u=>!done.has(u));if(front)queue.unshift(...urls);else queue.push(...urls);pump()};
-  const order=['quem-somos','terminal','operacao','agenciamento','sustentabilidade','carreiras','onde-estamos','galeria'];
+  const order=['quem-somos','terminal','operacao','agenciamento','sustentabilidade','carreiras'];
   const viewOf=href=>{const n=(href||'').split('#')[1];return n&&views[ALIAS[n]||n]};
-  const warm=e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a)return;const v=viewOf(a.getAttribute('href'));if(v)add(urlsOf(v),true)};
-  ['pointerover','touchstart','focusin'].forEach(t=>document.addEventListener(t,warm,{passive:true}));
-  const start=()=>{
-    order.forEach(n=>add(urlsOf(views[n]).slice(0,4)));
-    if(!lean)order.forEach(n=>add(urlsOf(views[n]).slice(4)));
-  };
-  const go=()=>setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(start,{timeout:2000}):start()),1800);
+  const warm=e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a)return;const v=viewOf(a.getAttribute('href'));if(v)add(urlsOf(v,touch?3:6),true)};
+  ['pointerover','focusin'].forEach(t=>document.addEventListener(t,warm,{passive:true}));
+  if(touch)document.addEventListener('touchend',warm,{passive:true});
+  const start=()=>{if(slow)return;order.forEach(n=>add(urlsOf(views[n],touch?1:3)))};
+  const go=()=>setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(start,{timeout:3000}):start()),touch?4000:2500);
   document.readyState==='complete'?go():addEventListener('load',go,{once:true});
 })();
 
