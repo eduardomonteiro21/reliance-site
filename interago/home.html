@@ -1854,7 +1854,7 @@ button.ghost:disabled{opacity:.6;cursor:wait}
         <ul class="acc" data-acc data-r>
           <li><button class="acc-h" type="button" aria-expanded="false"><span class="k caps">?</span><span class="t">Como envio meu currículo?</span><i class="pm" aria-hidden="true"></i></button><div class="acc-b"><div><p>Preencha o formulário abaixo, anexe o currículo em PDF ou Word e toque em enviar. Ele chega direto na equipe de seleção. Se preferir, mande por e-mail para selecao@relianceport.com.br.</p></div></div></li>
           <li><button class="acc-h" type="button" aria-expanded="false"><span class="k caps">?</span><span class="t">Preciso ter experiência no porto?</span><i class="pm" aria-hidden="true"></i></button><div class="acc-b"><div><p>Não necessariamente. Conte o que você já fez e o que quer aprender; avaliamos cada perfil para a área escolhida.</p></div></div></li>
-          <li><button class="acc-h" type="button" aria-expanded="false"><span class="k caps">?</span><span class="t">Posso escolher mais de uma base?</span><i class="pm" aria-hidden="true"></i></button><div class="acc-b"><div><p>Sim. No formulário, escolha "Qualquer base" e diga na mensagem onde prefere trabalhar.</p></div></div></li>
+          <li><button class="acc-h" type="button" aria-expanded="false"><span class="k caps">?</span><span class="t">Posso escolher mais de uma base?</span><i class="pm" aria-hidden="true"></i></button><div class="acc-b"><div><p>Sim. No formulário, escolha “Qualquer base” e diga na mensagem onde prefere trabalhar.</p></div></div></li>
           <li><button class="acc-h" type="button" aria-expanded="false"><span class="k caps">?</span><span class="t">Meus dados ficam salvos no site?</span><i class="pm" aria-hidden="true"></i></button><div class="acc-b"><div><p>O site não guarda nada. Seus dados e o currículo vão direto para a equipe de seleção da Reliance e são usados só nos processos seletivos.</p></div></div></li>
         </ul>
       </div>
@@ -2010,6 +2010,9 @@ button.ghost:disabled{opacity:.6;cursor:wait}
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
+/* Interago strips backslashes when a page is saved, so this script has none: regular expressions are built from strings where ~ stands for a backslash */
+const BSL=String.fromCharCode(92),NL=String.fromCharCode(10),RX=(p,f)=>new RegExp(p.split('~').join(BSL),f);
+const RX_WS=RX('~s+','g'),RX_TRIM=RX('^(~s*)([~s~S]*?)(~s*)$'),RX_MJPG=RX('https://eduardomonteiro21.github.io/reliance-site/media/[^/]+~.jpg$'),RX_MFILE=RX('https://eduardomonteiro21.github.io/reliance-site/media/([^/]+)$'),RX_MAIL=RX('^[^~s@]+@[^~s@]+~.[^~s@]+$'),RX_RESC=RX('[.*+?^${}()|[~]~~]','g'),RX_LINKS_ALL=RX('~n?[ ~t]*LINKS?:[~s~S]*$'),RX_LINKS_TAIL=RX('~n?[ ~t]*L(I(N(K(S)?)?)?)?$'),RX_LINKS_IDS=RX('LINKS?:~s*([^~n]*)','i'),RX_COMMA_WS=RX('[,~s]+'),RX_BRACKETS=RX('[~[~]."]','g'),RX_SVG=RX('~.svg$');
 (()=>{
 const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const root=document.documentElement;
@@ -2264,7 +2267,7 @@ const EN={
 "Perguntas frequentes":"FAQ","Dúvidas comuns de quem quer trabalhar com a gente.":"Common questions from people who want to work with us.","Como envio meu currículo?":"How do I send my résumé?",
 "Preencha o formulário abaixo e toque em enviar. A conversa abre no WhatsApp da Reliance com seus dados; é só anexar o PDF. Se preferir, mande por e-mail para contato@relianceport.com.br.":"Fill in the form below and tap send. The chat opens in Reliance's WhatsApp with your details; just attach the PDF. If you prefer, e-mail it to contato@relianceport.com.br.",
 "Preciso ter experiência no porto?":"Do I need port experience?","Não necessariamente. Conte o que você já fez e o que quer aprender; avaliamos cada perfil para a área escolhida.":"Not necessarily. Tell us what you've done and what you want to learn; we review each profile for the chosen area.",
-"Posso escolher mais de uma base?":"Can I choose more than one base?","Sim. No formulário, escolha \"Qualquer base\" e diga na mensagem onde prefere trabalhar.":"Yes. In the form, choose \"Any base\" and say in your message where you'd prefer to work.",
+"Posso escolher mais de uma base?":"Can I choose more than one base?","Sim. No formulário, escolha “Qualquer base” e diga na mensagem onde prefere trabalhar.":"Yes. In the form, choose “Any base” and say in your message where you'd prefer to work.",
 "Meus dados ficam salvos no site?":"Is my data stored on the site?","Função *":"Role *","Escolha a área primeiro":"Choose the area first","Escolha a função.":"Please choose a role.","12 áreas":"12 areas","Escolha a área e a função e envie seu currículo. Nossa equipe analisa cada perfil e entra em contato.":"Choose the area and role and send your résumé. Our team reviews every profile and gets in touch.","Escolha a área e a função":"Choose the area and role","Agenciamento marítimo":"Ship agency","Operação portuária":"Port operations","Terminal e armazém":"Terminal and warehouse","Documentação":"Documentation","Administrativo":"Administration","Financeiro":"Finance","Suprimentos":"Procurement","Recursos humanos":"Human resources","Comercial e projetos":"Sales and projects","Tecnologia":"Technology","Manutenção":"Maintenance","Segurança do trabalho":"Occupational safety","Outra área":"Other area","Pátio, armazém geral, portaria e segurança patrimonial.":"Yard, general warehouse, gate and asset security.","Documentos da escala, da carga e das autoridades.":"Port call, cargo and authority paperwork.","Recepção, diretoria, serviços gerais e o suporte do dia a dia.":"Reception, executive support, general services and day-to-day support.","Custeio, contas e controle financeiro da empresa.":"Costing, accounts and the company’s financial control.","Compras e materiais para a operação e o escritório.":"Purchasing and supplies for operations and the office.","Pessoas, seleção e as rotinas de RH.":"People, recruiting and HR routines.","Clientes, propostas, projetos e novos negócios.":"Clients, proposals, projects and new business.","Equipamentos, elétrica e mecânica de terminal e operação.":"Equipment, electrical and mechanical work for the terminal and operations.","Prevenção e segurança em cada operação.":"Prevention and safety in every operation.","Assistente de Agenciamento Marítimo":"Ship Agency Assistant","Coordenador(a) de Agenciamento Marítimo":"Ship Agency Coordinator","Gerente de Agenciamento Brasil":"Ship Agency Manager, Brazil","Auxiliar Operacional":"Operations Aide","Assistente Operacional":"Operations Assistant","Líder de Turno":"Shift Leader","Supervisor(a) Operacional":"Operational Supervisor","Supervisor(a) de Operações":"Operations Supervisor","Coordenador(a) Operacional":"Operations Coordinator","Motorista":"Driver","Coordenador(a) de Armazéns Gerais":"General Warehouse Coordinator","Inspetor(a) Patrimonial":"Asset Security Inspector","Assistente de Documentação":"Documentation Assistant","Analista de Documentação":"Documentation Analyst","Supervisor(a) de Documentação":"Documentation Supervisor","Coordenador(a) de Documentação":"Documentation Coordinator","Auxiliar Administrativo":"Administrative Aide","Assistente Administrativo / Recepção":"Administrative Assistant / Reception","Auxiliar de Serviços Gerais":"General Services Aide","Assessor(a) de Diretoria":"Executive Assistant to the Board","Assessor(a) de Diretoria Pleno":"Executive Assistant to the Board (mid-level)","Coordenador(a) Administrativo(a)":"Administrative Coordinator","Gerente Administrativo(a)":"Administrative Manager","Assistente Financeiro(a)":"Finance Assistant","Analista de Custeio":"Cost Analyst","Coordenador(a) de Custeio":"Cost Coordinator","Auxiliar de Suprimentos":"Procurement Aide","Assistente de Suprimentos":"Procurement Assistant","Analista de Suprimentos":"Procurement Analyst","Assistente de RH":"HR Assistant","Supervisor(a) de RH":"HR Supervisor","Executivo(a) de Vendas":"Sales Executive","Analista de Projetos":"Project Analyst","Gerente de Projetos":"Project Manager","Gerente de Novos Negócios":"New Business Manager","Analista de T.I.":"IT Analyst","Eletricista":"Electrician","Mecânico(a)":"Mechanic","Supervisor(a) de Manutenção":"Maintenance Supervisor","Técnico(a) de Segurança do Trabalho":"Occupational Safety Technician","Supervisor(a) de Segurança do Trabalho":"Occupational Safety Supervisor","Outra função":"Other role","Política de privacidade":"Privacy policy","LGPD · Lei nº 13.709/2018":"LGPD · Brazilian Data Protection Law","Voltar ao início":"Back to the start",
 "O terminal por dentro":"Inside the terminal","3 áreas,":"3 areas,","ÁREA 1":"AREA 1","ÁREA 2":"AREA 2","ÁREA 3":"AREA 3","CAIS":"QUAY","71.980 m²":"71,980 m²","entre o cais e a Avenida Engenheiro Augusto Barata.":"between the quay and Avenida Engenheiro Augusto Barata.","Layout ilustrativo":"Illustrative layout",
 "Área 1":"Area 1","Área 2":"Area 2","Área 3":"Area 3","41.740 m²":"41,740 m²","18.140 m²":"18,140 m²","12.100 m²":"12,100 m²","· área alfandegada":"· bonded area","· armazém geral":"· general warehouse","Total":"Total","Hoje na Área 2":"Area 2 today",
@@ -2293,7 +2296,7 @@ const I18N_T=[],I18N_A=[],I18N_WA=[];
 function collectI18n(){
   const skip=n=>n.closest('script,style,template,[data-noi18n],[data-count]');
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.trim()&&n.parentElement&&!skip(n.parentElement)?1:2});
-  let n;while(n=w.nextNode()){const v=n.nodeValue,m=v.match(/^(\s*)([\s\S]*?)(\s*)$/);I18N_T.push({n,a:m[1],k:m[2].replace(/\s+/g,' '),b:m[3]})}
+  let n;while(n=w.nextNode()){const v=n.nodeValue,m=v.match(RX_TRIM);I18N_T.push({n,a:m[1],k:m[2].replace(RX_WS,' '),b:m[3]})}
   ['aria-label','alt','placeholder','data-title','data-lines','aria-roledescription'].forEach(at=>$$(`[${at}]`).forEach(e=>{if(e.closest('[data-noi18n]')&&at!=='aria-label')return;I18N_A.push({e,at,k:e.getAttribute(at)})}));
   $$('a[href^="https://wa.me/"]').forEach(a=>{if(a.id==='wa-go')return;const u=new URL(a.href),txt=u.searchParams.get('text');if(txt)I18N_WA.push({a,base:u.origin+u.pathname,k:txt})});
 }
@@ -2332,7 +2335,7 @@ const loadSrc=img=>{if(img&&img.dataset.src){img.src=img.dataset.src;img.removeA
 const loadSlides=()=>$$('.hero img[data-src]').forEach(loadSrc);
 addEventListener('load',()=>setTimeout(loadSlides,800),{once:true});setTimeout(loadSlides,5000);
 new MutationObserver(ms=>ms.forEach(m=>{if(m.target.classList&&m.target.classList.contains('on'))loadSrc(m.target.querySelector('img[data-src]'))})).observe($('.hero'),{subtree:true,attributes:true,attributeFilter:['class']});
-const BG_SMALL=innerWidth*Math.min(devicePixelRatio||1,2)<=1100;const bgSrc=u=>BG_SMALL&&/media\/[^/]+\.jpg$/.test(u)?u.replace(/media\/([^/]+)$/,'https://eduardomonteiro21.github.io/reliance-site/media/thumbs/$1'):u;
+const BG_SMALL=innerWidth*Math.min(devicePixelRatio||1,2)<=1100;const bgSrc=u=>BG_SMALL&&RX_MJPG.test(u)?u.replace(RX_MFILE,'https://eduardomonteiro21.github.io/reliance-site/media/thumbs/$1'):u;
 const bgs=$$('[data-bg]');const setBg=el=>{el.style.backgroundImage='url('+bgSrc(el.dataset.bg)+')';el.removeAttribute('data-bg')};
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setBg(e.target);io.unobserve(e.target)}}),{rootMargin:'250px 0px'});bgs.forEach(el=>io.observe(el))}else bgs.forEach(setBg);
 
@@ -2776,7 +2779,7 @@ lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-lbx;if(M
 
 /* ---------- careers: application with résumé, sent straight to the selection team ---------- */
 const apF=$('#apply-form'),apGo=$('#apply-go'),apMsg=$('#apply-msg'),apArea=$('#c-area'),cvIn=$('#c-cv'),cvDrop=$('#cv-drop'),cvName=$('#cv-name');
-const CV_MAX=5*1024*1024,CV_OK=/\.(pdf|docx?)$/i;
+const CV_MAX=5*1024*1024,CV_OK=RX('~.(pdf|docx?)$','i');
 const FUNCS={"Agenciamento marítimo": ["Assistente de Agenciamento Marítimo"], "Operação portuária": ["Auxiliar Operacional", "Assistente Operacional", "Líder de Turno", "Supervisor(a) Operacional", "Supervisor(a) de Operações", "Coordenador(a) Operacional", "Motorista"], "Terminal e armazém": ["Coordenador(a) de Armazéns Gerais", "Inspetor(a) Patrimonial"], "Documentação": ["Assistente de Documentação", "Analista de Documentação", "Supervisor(a) de Documentação", "Coordenador(a) de Documentação"], "Administrativo": ["Auxiliar Administrativo", "Assistente Administrativo / Recepção", "Auxiliar de Serviços Gerais", "Assessor(a) de Diretoria", "Assessor(a) de Diretoria Pleno", "Coordenador(a) Administrativo(a)", "Gerente Administrativo(a)"], "Financeiro": ["Assistente Financeiro(a)", "Analista de Custeio", "Coordenador(a) de Custeio"], "Suprimentos": ["Auxiliar de Suprimentos", "Assistente de Suprimentos", "Analista de Suprimentos"], "Recursos humanos": ["Assistente de RH", "Supervisor(a) de RH"], "Comercial e projetos": ["Executivo(a) de Vendas", "Analista de Projetos", "Gerente de Projetos", "Gerente de Novos Negócios"], "Tecnologia": ["Analista de T.I."], "Manutenção": ["Eletricista", "Mecânico(a)", "Supervisor(a) de Manutenção"], "Segurança do trabalho": ["Técnico(a) de Segurança do Trabalho", "Supervisor(a) de Segurança do Trabalho"], "Outra área": ["Outra função"]},apFn=$('#c-funcao');
 function renderFuncs(){const a=apArea.value,keep=apFn.value,list=FUNCS[a]||[];
   apFn.innerHTML=list.length?(list.length>1?`<option value="">${t('Selecione')}</option>`:'')+list.map(f=>`<option value="${f}">${t(f)}</option>`).join(''):`<option value="">${t('Escolha a área primeiro')}</option>`;
@@ -2803,7 +2806,7 @@ apF.addEventListener('submit',async e=>{
   e.preventDefault();
   const d=applyData();let miss=null,msg='';
   if(!d.nome){miss='#c-nome';msg=t('Preencha seu nome.')}
-  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){miss='#c-email';msg=t('Informe um e-mail válido para a resposta.')}
+  else if(!RX_MAIL.test(d.email)){miss='#c-email';msg=t('Informe um e-mail válido para a resposta.')}
   else if(!apArea.value){miss='#c-area';msg=t('Escolha a área de interesse.')}
   else if(!apFn.value){miss='#c-funcao';msg=t('Escolha a função.')}
   else if(!cvFile){miss='#c-cv';msg=t('Anexe seu currículo em PDF ou Word.');cvDrop.classList.add('bad')}
@@ -2906,9 +2909,9 @@ const SYN={vaga:'carreiras curriculo areas',vagas:'carreiras curriculo areas',em
   telefone:'tel whatsapp contato',fone:'tel whatsapp',phone:'tel whatsapp contact',contato:'tel whatsapp email',email:'contato relianceport',endereco:'cep alameda rua praca',address:'cep alameda rua praca',
   preco:'proposta',orcamento:'proposta',cotacao:'proposta',price:'quote',quote:'quote',visita:'visita agendar',fotos:'galeria',photos:'gallery',profundidade:'calado',depth:'draft',certificacao:'iso',certificado:'iso registro'};
 /* text of a block with a space between its pieces (textContent glues "Moegas" + "Câmera") */
-const textOf=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('svg,script,style')?2:1}),a=[];let n;while((n=w.nextNode()))a.push(n.nodeValue);return a.join(' ').replace(/\s+/g,' ').replace(/ ([.,;:!?])/g,'$1').trim()};
+const textOf=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('svg,script,style')?2:1}),a=[];let n;while((n=w.nextNode()))a.push(n.nodeValue);return a.join(' ').replace(RX_WS,' ').replace(/ ([.,;:!?])/g,'$1').trim()};
 const termsOf=q=>{const b=norm(q).split(/[^a-z0-9º²]+/).filter(w=>w.length>1&&!STOP.has(w));return[...new Set(b.concat(...b.map(w=>SYN[w]?SYN[w].split(' '):[])))]};
-const reOf=w=>new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g');
+const reOf=w=>new RegExp('(^|[^a-z0-9])'+w.replace(RX_RESC,BSL+'$&'),'g');
 function buildIndex(){
   const out=[];
   Object.values(views).forEach(v=>{
@@ -2918,7 +2921,7 @@ function buildIndex(){
       if(s.matches('.liquid'))return;
       if(!s.id)s.id=`s-${vn}-${i}`;
       const lab=$('.label,h1,.pol-title',s);
-      const title=(lab?lab.textContent:page).replace(/\s+/g,' ').trim();
+      const title=(lab?lab.textContent:page).replace(RX_WS,' ').trim();
       const text=textOf(s);
       out.push({id:s.id,page,title,text,n:norm(text),nt:norm(title)});
     });
@@ -2951,12 +2954,12 @@ function renderRes(q){
   sList.innerHTML=hits.length?hits.map(e=>`<li><a href="#${e.id}" data-go="${e.id}"${e.b!=null?` data-b="${e.b}"`:''}><b>${hl(e.title,terms)}</b><small>${esc(e.page)}</small><em class="sn">${snip(e,terms)}</em><span class="arr">→</span></a></li>`).join(''):`<li class="srch-empty" style="padding:18px 0">${esc(t('Nada encontrado com essas palavras.'))}${sampleFn&&!aiOff?' '+esc(t('Tente perguntar à IA.')):''}</li>`;
   return hits;
 }
-const stripLinks=(s,live)=>{s=s.replace(/\n?[ \t]*LINKS?:[\s\S]*$/,'');if(live)s=s.replace(/\n?[ \t]*L(I(N(K(S)?)?)?)?$/,'');return s.trim()};
+const stripLinks=(s,live)=>{s=s.replace(RX_LINKS_ALL,'');if(live)s=s.replace(RX_LINKS_TAIL,'');return s.trim()};
 async function ask(q){
   if(aiCtl)aiCtl.abort();const ctl=aiCtl=new AbortController();
   sAns.classList.add('show','busy');sText.textContent=t('Pensando…');sLinks.innerHTML='';sStop.hidden=false;
   sWa.href='https://wa.me/5513997782593?text='+encodeURIComponent(t('Olá, Reliance! ')+q);
-  const ctx=IDX.filter(e=>!e.id.startsWith('s-galeria')).map(e=>`[${e.id}] ${e.page} › ${e.title}: ${e.text.slice(0,420)}`).join('\n');
+  const ctx=IDX.filter(e=>!e.id.startsWith('s-galeria')).map(e=>`[${e.id}] ${e.page} › ${e.title}: ${e.text.slice(0,420)}`).join(NL);
   const prompt=`Você é o assistente do site da Reliance, empresa portuária de Santos (agenciamento marítimo, operação portuária e o terminal próprio Relianceport Terminals, no Cais do Saboó).
 Responda à pergunta do visitante usando SOMENTE as seções do site abaixo.
 Regras:
@@ -2974,7 +2977,7 @@ PERGUNTA DO VISITANTE: ${q}`;
     if(ctl!==aiCtl)return;
     sAns.classList.remove('busy');sStop.hidden=true;
     sText.textContent=stripLinks(text)||t('Não encontrei essa informação no site.');
-    const m=text.match(/LINKS?:\s*([^\n]*)/i),ids=m?m[1].split(/[,\s]+/).map(x=>x.replace(/[\[\]."]/g,'')).filter(Boolean):[];
+    const m=text.match(RX_LINKS_IDS),ids=m?m[1].split(RX_COMMA_WS).map(x=>x.replace(RX_BRACKETS,'')).filter(Boolean):[];
     sLinks.innerHTML=ids.map(id=>IDX.find(e=>e.id===id)).filter(Boolean).slice(0,3).map(e=>`<a href="#${e.id}" data-go="${e.id}"${e.b!=null?` data-b="${e.b}"`:''}>${e.title===e.page?esc(e.title):esc(e.page)+' · '+esc(e.title)} →</a>`).join('');
   }catch(e){
     if(ctl!==aiCtl)return;
@@ -3029,7 +3032,7 @@ try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('s
   const net=navigator.connection||{},slow=!!net.saveData||/(^|-)(2g|3g)$/.test(net.effectiveType||''),touch=!HOVER;
   const done=new Set(),queue=[];let active=0;const MAX=touch?1:2;
   const urlsOf=(v,n)=>{if(!v)return[];const u=[];
-    $$('img',v).forEach(i=>{const x=i.getAttribute('src')||i.dataset.src;if(x&&!/\.svg$/.test(x))u.push(x)});
+    $$('img',v).forEach(i=>{const x=i.getAttribute('src')||i.dataset.src;if(x&&!RX_SVG.test(x))u.push(x)});
     $$('[data-bg]',v).forEach(e=>u.push(bgSrc(e.dataset.bg)));return u.slice(0,n)};
   const pump=()=>{while(active<MAX&&queue.length){const url=queue.shift();if(done.has(url))continue;done.add(url);active++;
     let im=new Image();im.decoding='async';const fin=()=>{active--;im.onload=im.onerror=null;im=null;pump()};im.onload=fin;im.onerror=fin;im.src=url}};
@@ -3063,7 +3066,7 @@ function refreshChrome(){
 collectI18n();
 $$('button',langBox).forEach(b=>b.addEventListener('click',()=>{if(b.dataset.l===lang)return;applyLang(b.dataset.l);refreshChrome()}));
 let saved=null;try{saved=localStorage.getItem('reliance-lang')}catch(_){}
-if(!saved&&/^en\b/i.test(navigator.language||'')&&!/^pt/i.test(navigator.language||''))saved='en';
+if(!saved&&RX('^en~b','i').test(navigator.language||'')&&!/^pt/i.test(navigator.language||''))saved='en';
 if(saved==='en')applyLang('en');
 
 /* ---------- boot ---------- */
