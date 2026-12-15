@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="https://eduardomonteiro21.github.io/reliance-site/media/capa-poster-m.jpg" media="(max-aspect-ratio: 4/5)">
 <link rel="preload" as="image" href="https://eduardomonteiro21.github.io/reliance-site/media/capa-poster.jpg" media="(min-aspect-ratio: 4/5)">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..600;1,300..400&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..600;1,300..400&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..600;1,300..400&family=Jost:wght@300..500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300..600;1,300..400&family=Jost:wght@300..500&display=swap"></noscript>
 <style>
 :root{--px:1px}
 @media (min-width:1024px){:root{--px:clamp(.76px,calc(100vw / 1920),1px)}}
@@ -970,6 +970,15 @@ button.ghost:disabled{opacity:.6;cursor:wait}
 .menu nav a.big:active,.menu .small a:active{color:#6CC644}
 @media (prefers-reduced-motion:reduce){.menu nav a.big::after{transition:none}}
 
+/* menu small links: lighter typeface, lime, compact so the menu fits short phones */
+.menu{--lime:#B8E632;overflow-y:auto;overscroll-behavior:contain;align-items:flex-start}
+.menu nav{margin-block:auto}
+.menu .small{gap:calc(13*var(--px));margin-top:calc(30*var(--px))}
+.menu .small a,.menu .small button{font-family:'Jost',var(--f);font-weight:350;font-size:max(10px,calc(10.5*var(--px)));letter-spacing:.2em;line-height:1.3;color:var(--lime)}
+.menu .small a:hover,.menu .small button:hover,.menu .small a:active{color:var(--paper)}
+.menu .small a.picked{color:var(--paper)!important}
+.menu nav a.big{font-size:clamp(calc(28*var(--px)),calc((100vh - calc(330*var(--px)))/10.3),clamp(calc(36*var(--px)),4.6vw,calc(66*var(--px))))}
+
 /* ---- terminal: 3 areas map ---- */
 .t-areas{background:var(--ink);color:var(--paper);padding-block:clamp(calc(60*var(--px)),7vw,calc(110*var(--px)));margin-block:clamp(calc(10*var(--px)),2vw,calc(30*var(--px)))}
 .t-areas .label{color:#6CC644}
@@ -1182,7 +1191,7 @@ button.ghost:disabled{opacity:.6;cursor:wait}
   <button type="button" data-l="en" aria-pressed="false" lang="en" title="English">EN</button>
 </div>
 <div class="menu-dim" id="menu-dim"></div>
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1" style="outline:none">
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1" data-lenis-prevent style="outline:none">
   <nav>
     <a class="big" href="#topo" data-m="home">Início</a>
     <a class="big" href="#quem-somos" data-m="quem-somos">Quem somos</a>
