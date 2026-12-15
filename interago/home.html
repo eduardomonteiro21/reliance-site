@@ -1100,6 +1100,43 @@ button.ghost:disabled{opacity:.6;cursor:wait}
 .apply .ghost.solid{background:#6CC644;color:var(--ink);border-color:#6CC644}
 .apply .ghost.solid:hover{background:var(--paper);color:var(--ink)}
 .apply .apply-msg{color:#CFEBC0}
+
+/* ---------------- news (Interago "Notícias" extension, shown in this design) ---------------- */
+.news-top{display:flex;align-items:flex-end;justify-content:space-between;gap:calc(24*var(--px)) calc(40*var(--px));flex-wrap:wrap;margin-bottom:clamp(calc(34*var(--px)),4vw,calc(58*var(--px)))}
+.news-top .say{max-width:15em}
+.news-top .inline-link{margin:0 0 calc(6*var(--px))}
+.news-demo{display:inline-flex;align-items:center;gap:calc(8*var(--px));margin-bottom:calc(18*var(--px));padding:calc(7*var(--px)) calc(14*var(--px));border-radius:calc(999*var(--px));box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.news-demo i{width:calc(6*var(--px));height:calc(6*var(--px));border-radius:50%;background:#6CC644}
+.news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(calc(28*var(--px)),3vw,calc(48*var(--px))) clamp(calc(20*var(--px)),2.4vw,calc(40*var(--px)))}
+.nc{display:flex;flex-direction:column;gap:calc(14*var(--px));color:inherit;text-decoration:none;min-width:0}
+.nc-img{display:block;aspect-ratio:4/3;border-radius:calc(4*var(--px));overflow:hidden;background:var(--beige)}
+.nc-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.nc-meta{color:var(--mute);margin-top:calc(4*var(--px))}
+.nc h3{margin:0;font-size:clamp(calc(20*var(--px)),1.55vw,calc(25*var(--px)));font-weight:400;letter-spacing:-.015em;line-height:1.22;color:var(--ink);transition:color .35s ease;text-wrap:balance}
+.nc p{margin:0;color:var(--ink-2);font-weight:300;font-size:calc(16*var(--px));line-height:1.55}
+.nc-more{color:var(--green);font-size:calc(15*var(--px));margin-top:auto;padding-top:calc(4*var(--px))}
+@media(hover:hover){.nc:hover .nc-img img{transform:scale(1.045)}.nc:hover h3{color:var(--green)}}
+.news-all .nc:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:calc(14*var(--px)) clamp(calc(24*var(--px)),3vw,calc(56*var(--px)));align-content:start}
+.news-all .nc:first-child .nc-img{grid-row:1/span 5;aspect-ratio:16/10}
+.news-all .nc:first-child h3{font-size:clamp(calc(26*var(--px)),2.6vw,calc(40*var(--px)))}
+.news-all .nc:first-child .nc-meta{margin-top:0;align-self:end}
+@media(max-width:900px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.news-home .nc:nth-child(3){display:none}}
+@media(max-width:600px){.news-grid{grid-template-columns:minmax(0,1fr)}.news-home .nc:nth-child(3){display:flex}.news-all .nc:first-child{display:flex}.news-all .nc:first-child .nc-img{aspect-ratio:4/3}}
+.na-back{display:inline-flex;gap:.6em;color:var(--mute);margin-bottom:calc(30*var(--px))}
+.na-back:hover{color:var(--green)}
+.na-head .say{max-width:24em;text-wrap:balance}
+.na-sub{margin:calc(22*var(--px)) 0 0;max-width:46em;font-size:clamp(calc(18*var(--px)),1.4vw,calc(22*var(--px)));line-height:1.5;color:var(--ink-2);font-weight:300}
+.na-fig{margin:0 0 clamp(calc(40*var(--px)),4.5vw,calc(70*var(--px)));aspect-ratio:16/8;border-radius:calc(4*var(--px));overflow:hidden;background:var(--beige)}
+.na-fig img{display:block;width:100%;height:100%;object-fit:cover}
+.na-body{max-width:44em;font-size:clamp(calc(17*var(--px)),1.25vw,calc(19*var(--px)));line-height:1.75;color:var(--ink-2);font-weight:300}
+.na-body p{margin:0 0 1.15em}
+.na-body p:first-child{color:var(--ink);font-weight:400}
+.na-body h2,.na-body h3,.na-body h4{margin:1.7em 0 .6em;color:var(--ink);font-weight:400;letter-spacing:-.01em;line-height:1.3}
+.na-body ul,.na-body ol{margin:0 0 1.15em;padding-left:1.2em}
+.na-body figure{margin:1.6em 0;border-radius:calc(4*var(--px));overflow:hidden}
+.na-body figure img{display:block;width:100%;height:auto}
+.na-more{border-top:1px solid var(--line);padding-top:clamp(calc(40*var(--px)),4vw,calc(64*var(--px)))}
+@media(max-width:760px){.na-fig{aspect-ratio:4/3}}
 </style>
 <iBlock name="gtmHead"  bw="5792"/>
 </head>
@@ -1153,6 +1190,7 @@ button.ghost:disabled{opacity:.6;cursor:wait}
     <a class="big" href="#agenciamento" data-m="agenciamento">Agenciamento</a>
     <a class="big" href="#sustentabilidade" data-m="sustentabilidade">Sustentabilidade</a>
     <a class="big" href="#galeria" data-m="galeria">Galeria</a>
+    <a class="big" href="#noticias">Notícias</a>
     <a class="big" href="#contato">Contato</a>
     <div class="small">
       <a class="caps" href="https://wa.me/5513997782593?text=Ol%C3%A1%2C%20Reliance!%20Gostaria%20de%20uma%20proposta." target="_blank" rel="noopener">Solicitar proposta</a>
@@ -1248,6 +1286,19 @@ button.ghost:disabled{opacity:.6;cursor:wait}
         <button class="hb-search" type="button" data-open-search><span class="caps">Pergunte à Reliance</span><span class="q"><span>Berços, cargas, certificações, vagas…</span><svg width="22" height="22" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7.5" cy="7.5" r="6"/><path d="m12 12 5 5"/></svg></span></button>
         <div class="hb-pop chips"><button type="button" data-ask="Prioridade de atracação">Prioridade de atracação</button><button type="button" data-ask="Moegas ecológicas">Moegas ecológicas</button><button type="button" data-ask="ISO 9001">ISO 9001</button></div>
       </div>
+    </div>
+  </section>
+  <section class="sec news-home" id="noticias" aria-label="Notícias">
+    <div class="wrap">
+      <span class="news-demo caps" hidden><i></i>Prévia · notícias de exemplo</span>
+      <div class="news-top">
+        <div>
+          <span class="label" data-r>Notícias</span>
+          <p class="say" data-r>O que acontece na Reliance, no cais e fora dele.</p>
+        </div>
+        <a class="inline-link" href="#noticias-todas" data-r>Todas as notícias <span class="arr">→</span></a>
+      </div>
+      <div class="news-grid" data-news="home" data-noi18n></div>
     </div>
   </section>
 </div>
@@ -1908,6 +1959,47 @@ button.ghost:disabled{opacity:.6;cursor:wait}
 
   <div class="wrap"><a class="next" href="#topo" data-go="topo"><span class="caps">Voltar ao início</span><div class="big"><span>Reliance</span><span class="arr">→</span></div></a></div>
 </article>
+<article class="view chapter" data-view="noticias-todas" data-title="Notícias" hidden>
+  <section class="sec page-head">
+    <div class="wrap">
+      <span class="news-demo caps" hidden><i></i>Prévia · notícias de exemplo</span>
+      <span class="label" data-r>Notícias</span>
+      <h1 class="say" data-r>Notícias da Reliance</h1>
+      <p class="na-sub" data-r>Operações, terminal, pessoas e marcos da empresa.</p>
+    </div>
+  </section>
+  <section class="sec tight">
+    <div class="wrap">
+      <div class="news-grid news-all" data-news="all" data-noi18n></div>
+    </div>
+  </section>
+
+  <div class="wrap"><a class="next" href="#topo" data-go="topo"><span class="caps">Voltar ao início</span><div class="big"><span>Reliance</span><span class="arr">→</span></div></a></div>
+</article>
+<article class="view chapter" data-view="noticia" data-title="Notícias" hidden>
+  <section class="sec page-head na-head">
+    <div class="wrap">
+      <a class="na-back caps" href="#noticias-todas"><span class="arr">←</span><span>Todas as notícias</span></a>
+      <span class="label" id="na-meta" data-noi18n></span>
+      <h1 class="say" id="na-title" data-noi18n></h1>
+      <p class="na-sub" id="na-sub" data-noi18n></p>
+    </div>
+  </section>
+  <section class="sec tight">
+    <div class="wrap">
+      <figure class="na-fig"><img id="na-img" alt="" decoding="async"></figure>
+      <div class="na-body" id="na-body" data-noi18n></div>
+    </div>
+  </section>
+  <section class="sec tight">
+    <div class="wrap na-more">
+      <span class="label">Mais notícias</span>
+      <div class="news-grid" data-news="more" data-noi18n></div>
+    </div>
+  </section>
+
+  <div class="wrap"><a class="next" href="#topo" data-go="topo"><span class="caps">Voltar ao início</span><div class="big"><span>Reliance</span><span class="arr">→</span></div></a></div>
+</article>
 <article class="view chapter" data-view="privacidade" data-title="Política de privacidade" hidden>
   <section class="sec page-head">
     <div class="wrap">
@@ -2191,7 +2283,7 @@ const EN={
 "Pensando…":"Thinking…","Nada encontrado com essas palavras.":"Nothing found for those words.","Tente perguntar à IA.":"Try asking the AI.","Não encontrei essa informação no site.":"I couldn't find that on the website.",
 "A IA não está liberada aqui. Veja os resultados do site abaixo.":"The AI isn't enabled here. See the site results below.","Muitas perguntas seguidas. Tente de novo em instantes.":"Too many questions in a row. Try again in a moment.","Não consegui responder agora. Veja os resultados do site abaixo ou fale com a equipe.":"I couldn't answer right now. See the site results below or talk to our team.",
 /* home */
-"Agência, operação e terminal no mesmo time. Um só contato para a escala inteira.":"Agency, operations and terminal in one team. One contact for the whole port call.","Pergunte à Reliance":"Ask Reliance","Berços, cargas, certificações, vagas…":"Berths, cargo, certifications, jobs…",
+"Agência, operação e terminal no mesmo time. Um só contato para a escala inteira.":"Agency, operations and terminal in one team. One contact for the whole port call.","Pergunte à Reliance":"Ask Reliance","Notícias":"News","O que acontece na Reliance, no cais e fora dele.":"What is happening at Reliance, on the quay and beyond.","Todas as notícias":"All news","Prévia · notícias de exemplo":"Preview · sample news","Notícias da Reliance":"Reliance news","Operações, terminal, pessoas e marcos da empresa.":"Operations, the terminal, people and company milestones.","Mais notícias":"More news","Ler notícia":"Read the story","Berços, cargas, certificações, vagas…":"Berths, cargo, certifications, jobs…",
 "Cuidamos do navio do aviso de chegada até a saída.":"We look after the ship from notice of arrival to departure.","Armazém do Relianceport Terminals no Cais do Saboó":"Relianceport Terminals warehouse at Cais do Saboó","Equipe amarrando o navio UHL Future no cais":"Crew mooring the UHL Future at the quay",
 /* about */
 "Desde 1999 em Santos. Agenciamos navios, operamos cargas e agora temos terminal próprio no Cais do Saboó.":"In Santos since 1999. We are ship agents and cargo operators, and now we run our own terminal at Cais do Saboó.",
@@ -2347,7 +2439,7 @@ const toEl=el=>{lenis?lenis.scrollTo(el,{duration:1.4}):el.scrollIntoView({behav
 
 /* ---------- views + routing ---------- */
 const views={};$$('.view').forEach(v=>views[v.dataset.view]=v);
-const chapters=['quem-somos','terminal','operacao','agenciamento'],pages=['galeria','carreiras','sustentabilidade','privacidade'];
+const chapters=['quem-somos','terminal','operacao','agenciamento'],pages=['galeria','carreiras','sustentabilidade','privacidade','noticias-todas','noticia'];
 /* old links keep working */
 const ALIAS={'trabalhe-conosco':'carreiras','sede':'onde-estamos','escritorio':'onde-estamos','politica-de-privacidade':'privacidade','politicas-de-privacidade':'privacidade','lgpd':'privacidade'};
 const isPage=n=>chapters.includes(n)||pages.includes(n);
@@ -2393,6 +2485,7 @@ function expandTo(name,cell){
 }
 function open(name,{cell=null}={}){
   name=ALIAS[name]||name;
+  if(name.indexOf('noticia-')===0){openArticle(name.slice(8));return}
   if(name==='indice'||name==='inicio'||name==='topo'){
     const target=name==='topo'?'topo':'indice';
     if(current!=='home'){veilTo('home',()=>{const el=document.getElementById(target);if(el)setTimeout(()=>{lenis?lenis.scrollTo(el,{immediate:true}):el.scrollIntoView()},30)})}
@@ -3069,9 +3162,78 @@ let saved=null;try{saved=localStorage.getItem('reliance-lang')}catch(_){}
 if(!saved&&RX('^en~b','i').test(navigator.language||'')&&!/^pt/i.test(navigator.language||''))saved='en';
 if(saved==='en')applyLang('en');
 
+/* ---------- news: on relianceport.com.br the posts come from the Interago "Notícias" extension (/atividades), shown in this design; elsewhere (preview) sample stories ---------- */
+const NEWS_DEMO=[{"slug":"reliance-lanca-novo-site","date":"2026-12-10","tag":"Institucional","img":"https://eduardomonteiro21.github.io/reliance-site/media/op-baltic-jaguar-equipe.jpg","title":"Reliance lança novo site com candidatura online e contato direto pelo WhatsApp","summary":"O novo relianceport.com.br reúne agenciamento, operação e terminal, e permite enviar currículo pelo próprio site.","body":["A Reliance colocou no ar o novo relianceport.com.br. O site reúne em um só lugar as frentes da empresa: agenciamento marítimo, operação portuária e o Relianceport Terminals, no Cais do Saboó.","Uma das novidades é a área de Carreiras. Quem quer trabalhar na Reliance escolhe a área e a função de interesse, indica a base preferida e envia o currículo pelo site, direto para a equipe de seleção.","O site também mostra o mapa das três áreas do terminal, tem busca, versão em inglês e contato por telefone, e-mail e WhatsApp."]},{"slug":"reliance-completa-27-anos","date":"2026-12-08","tag":"Institucional","img":"https://eduardomonteiro21.github.io/reliance-site/media/sede-predio.jpg","title":"Reliance completa 27 anos de atuação no Porto de Santos","summary":"Fundada em 8 de dezembro de 1999, a empresa chega a mais um aniversário com agenciamento, operação portuária e, agora, terminal próprio no Cais do Saboó.","body":["A Reliance Agenciamento e Serviços Portuários completou 27 anos nesta terça-feira (8). A empresa foi fundada em Santos em 8 de dezembro de 1999, a partir da experiência de sócios com mais de 30 anos de porto.","Nos primeiros anos, o trabalho se concentrou no agenciamento marítimo e na operação portuária em Santos. Em 2001 veio a certificação ISO 9001, que até hoje orienta a gestão da qualidade em todas as áreas.","Hoje a Reliance é o Operador Portuário nº 215 no Porto de Santos, já atendeu 33 portos no Brasil e mantém bases em Santos, no Rio de Janeiro e em Aracruz (ES).","O aniversário de 2026 marca também um novo capítulo: o Relianceport Terminals, terminal próprio e alfandegado no Cais do Saboó, que coloca agência, operação e armazenagem no mesmo time."]},{"slug":"reliance-anuncia-terminal-proprio","date":"2026-11-24","tag":"Terminal","img":"https://eduardomonteiro21.github.io/reliance-site/media/terminal-drone-armazem.jpg","title":"Reliance anuncia terminal próprio no Porto de Santos","summary":"O Relianceport Terminals ocupa 71.980 m² no Cais do Saboó, com área alfandegada, dois berços com prioridade de atracação e foco em carga solta e descarga direta.","body":["A Reliance passou a operar o Relianceport Terminals, seu terminal próprio no Porto de Santos. O terminal fica no Cais do Saboó, na Avenida Engenheiro Augusto Barata, na Alemoa, e soma 71.980 m².","A área é dividida em três partes. A Área 1, com 41.740 m², é alfandegada. A Área 2 funciona hoje como armazém geral para cargas soltas, e a Área 3 está em desenvolvimento.","O terminal tem dois berços com prioridade de atracação e quatro moegas próprias. Nesta fase, o foco da operação está na carga solta e na descarga direta.","Com o terminal, a Reliance passa a reunir agenciamento, operação portuária e armazenagem sob a mesma gestão, com um só contato para toda a escala do navio."]},{"slug":"arrendamento-renovado-saboo","date":"2026-11-12","tag":"Terminal","img":"https://eduardomonteiro21.github.io/reliance-site/media/terminal-portaria.jpg","title":"Reliance renova arrendamento e revitaliza área no Cais do Saboó","summary":"Com o contrato renovado junto ao porto, a empresa revitalizou a área que hoje abriga o Relianceport Terminals.","body":["A Reliance renovou o contrato de arrendamento da área que ocupa no Cais do Saboó, no Porto de Santos. Junto com a renovação, a empresa revitalizou o espaço, que hoje abriga o Relianceport Terminals.","O arrendamento é o contrato pelo qual uma empresa privada passa a explorar uma área do porto público por um prazo determinado.","A área revitalizada recebe operações de carga solta e descarga direta e tem uma parte alfandegada de 41.740 m²."]},{"slug":"agenciamento-mv-gala-angra","date":"2026-03-17","tag":"Agenciamento","img":"https://eduardomonteiro21.github.io/reliance-site/media/base-rio-porto.jpg","title":"Agenciamento do MV Gala reforça atuação da Reliance no Rio de Janeiro","summary":"A empresa atendeu a escala do navio da Norden no Porto de Angra dos Reis e segue presente nas operações do estado.","body":["A Reliance foi a agência marítima do MV Gala, navio da Norden, durante a escala no Porto de Angra dos Reis (RJ).","A operação se soma a um histórico de atendimentos no estado do Rio de Janeiro, onde a Reliance mantém base e atende escalas e operações de agenciamento marítimo de forma contínua.","Conhecimento local e proximidade com os clientes sustentam esse trabalho, feito dentro dos padrões do mercado marítimo internacional."]},{"slug":"operacao-eucatex-santos","date":"2026-01-15","tag":"Operação","img":"https://eduardomonteiro21.github.io/reliance-site/media/op-icamento-lingada.jpg","title":"Reliance embarca mais de 8,2 mil toneladas de Eucatex no Porto de Santos","summary":"A operação, feita em parceria com a Wasa Projects, carregou 8.244 toneladas em uma janela reduzida.","body":["A Reliance concluiu no Porto de Santos uma operação de carregamento de Eucatex para exportação, em projeto realizado em parceria com a Wasa Projects.","Foram embarcadas 8.244 toneladas, em ritmo contínuo e dentro de uma janela reduzida.","O resultado veio de planejamento detalhado e coordenação entre as equipes, o que dá previsibilidade e segurança às operações de exportação."]}];
+const NEWS_LIVE=location.hostname.endsWith('relianceport.com.br');
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const NEWS_TAGS={agenciamentomaritimo:'Agenciamento',agenciamento:'Agenciamento',operacaoportuaria:'Operação',operacao:'Operação',terminal:'Terminal',reliance:'Institucional',institucional:'Institucional',carreiras:'Carreiras'};
+const newsDate=iso=>{const p=String(iso||'').split('-');return p.length===3?(+p[2])+' de '+MESES[+p[1]-1]+' de '+p[0]:''};
+const newsShort=iso=>{const p=String(iso||'').split('-');return p.length===3?p[2]+' '+MESES[+p[1]-1].slice(0,3)+' '+p[0]:''};
+function parseNewsIndex(html){
+  const d=new DOMParser().parseFromString(html,'text/html');
+  return $$('.lastNewItem',d).map(x=>{
+    const a=x.querySelector('.titleBox > a');if(!a)return null;
+    const url=a.getAttribute('href')||'',h=a.querySelector('h1,h2,h3'),s=a.querySelector('p');
+    const m=((x.querySelector('.newsMetaData')||{}).textContent||'').match(RX('(~d{2})/(~d{2})/(~d{4})'));
+    const im=x.querySelector('.boxImg img'),tg=((x.querySelector('.tagBox a')||{}).textContent||'').trim().split('#').join('').toLowerCase();
+    return {slug:url.split('/').filter(Boolean).pop(),url,title:(h||a).textContent.trim(),summary:s?s.textContent.trim():'',date:m?m[3]+'-'+m[2]+'-'+m[1]:'',tag:NEWS_TAGS[tg]||'',img:im?(im.getAttribute('src')||'').split('w_270').join('w_1200'):'',live:true};
+  }).filter(n=>n&&n.slug&&n.title);
+}
+let newsP=null;
+function loadNews(){
+  if(!newsP)newsP=NEWS_LIVE?fetch('/atividades/index',{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(parseNewsIndex).catch(()=>[]):Promise.resolve(NEWS_DEMO);
+  return newsP;
+}
+function newsCard(n){
+  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+  const a=el('a','nc');a.href='#noticia-'+n.slug;
+  const fig=el('span','nc-img');if(n.img){const i=el('img');i.src=n.img;i.alt='';i.loading='lazy';i.decoding='async';fig.append(i)}
+  a.append(fig,el('span','nc-meta caps',[newsShort(n.date),n.tag].filter(Boolean).join(' · ')),el('h3',null,n.title),el('p',null,n.summary),el('span','nc-more',t('Ler notícia')+' →'));
+  return a;
+}
+function renderNews(){
+  loadNews().then(list=>{
+    $$('[data-news]').forEach(box=>{const k=box.dataset.news;if(k==='more')return;box.replaceChildren(...(k==='home'?list.slice(0,3):list).map(newsCard))});
+    const sec=$('#noticias');if(sec)sec.hidden=!list.length;
+    $$('.news-demo').forEach(b=>b.hidden=NEWS_LIVE||!list.length);
+  });
+}
+function articleBody(n){
+  const box=$('#na-body'),para=s=>{const p=document.createElement('p');p.textContent=s;return p};
+  if(!n.live){box.replaceChildren(...(n.body||[]).map(para));return}
+  box.replaceChildren(para(n.summary));
+  fetch(n.url,{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject(r.status)).then(html=>{
+    const dc=new DOMParser().parseFromString(html,'text/html').querySelector('.dynamicContent');if(!dc)return;
+    const out=[];
+    [...dc.querySelectorAll('h2,h3,h4,p,ul,ol,img')].filter(e=>!(e.parentElement&&e.parentElement.closest('ul,ol'))).forEach(e=>{
+      const tag=e.tagName.toLowerCase();
+      if(tag==='img'){const s=e.getAttribute('src');if(!s)return;const f=document.createElement('figure'),i=document.createElement('img');i.src=new URL(s,location.href).href;i.alt=e.getAttribute('alt')||'';i.loading='lazy';f.append(i);out.push(f);return}
+      if(tag==='ul'||tag==='ol'){const l=document.createElement(tag);[...e.querySelectorAll('li')].forEach(li=>{const x=document.createElement('li');x.textContent=li.textContent.trim();l.append(x)});if(l.children.length)out.push(l);return}
+      const txt=e.textContent.trim();if(!txt)return;const x=document.createElement(tag==='h2'||tag==='h3'||tag==='h4'?tag:'p');x.textContent=txt;out.push(x);
+    });
+    if(out.length&&current==='noticia'&&box.dataset.slug===n.slug)box.replaceChildren(...out);
+  }).catch(()=>{});
+}
+function openArticle(slug,instant){
+  loadNews().then(list=>{
+    const n=list.find(x=>x.slug===slug);
+    if(!n){open('noticias');return}
+    const v=views.noticia;v.dataset.title=n.title;
+    $('#na-meta').textContent=[newsDate(n.date),n.tag].filter(Boolean).join(' · ');
+    $('#na-title').textContent=n.title;$('#na-sub').textContent=n.summary;
+    const im=$('#na-img');if(n.img){im.src=n.img;im.parentElement.hidden=false}else{im.removeAttribute('src');im.parentElement.hidden=true}
+    $('#na-body').dataset.slug=n.slug;
+    const more=$('[data-news="more"]');if(more)more.replaceChildren(...list.filter(x=>x!==n).slice(0,3).map(newsCard));
+    const go=()=>articleBody(n);
+    if(instant||RM){setView('noticia');go()}else veilTo('noticia',go);
+  });
+}
+renderNews();
+
 /* ---------- boot ---------- */
 let start=decodeURIComponent(location.hash.slice(1));start=ALIAS[start]||start;
-if(isPage(start))setView(start);
+if(start.indexOf('noticia-')===0){setView('home');openArticle(start.slice(8),true)}
+else if(isPage(start))setView(start);
 else{
   const el=start&&document.getElementById(start),owner=el&&el.closest('.view');
   setView(owner&&isPage(owner.dataset.view)?owner.dataset.view:'home');
