@@ -3594,9 +3594,9 @@ adm:{
         {t:'Encaminhar para o financeiro decidir',pts:{seg:.5}}]}]},
   msgs:{label:'Mensagens',reply:'Sua resposta:',gap:9,items:[
     {k:'adiantamento',who:'Supervisor de operação · WhatsApp',msg:'Preciso que você libere hoje um adiantamento de R$ 5.000 para um motorista, sem nota. A diretoria aprovou de boca.',opts:[
-      {t:'Pedir a aprovação por escrito e o documento do motorista antes de liberar',pts:{seg:1,com:1},ok:true},
-      {t:'Liberar, se a diretoria aprovou está tudo certo',pts:{}},
-      {t:'Responder que não dá e não explicar',pts:{seg:.5}}]},
+      {t:'Responder que não dá: sem nota fiscal não tem pagamento. Explicar o motivo e o que o motorista precisa enviar para liberar',pts:{seg:1,com:1},ok:true},
+      {t:'Responder só que não dá, sem explicar',pts:{seg:.5}},
+      {t:'Passar o pedido para outra pessoa do financeiro decidir',pts:{com:.3}}]},
     {k:'clientefat',who:'Cliente · e-mail',msg:'A fatura veio com valor errado. Vamos segurar o pagamento até vocês corrigirem.',opts:[
       {t:'Conferir a fatura e responder hoje: corrigir com prazo, ou mostrar o cálculo se estiver certa',pts:{com:1,ate:1},ok:true},
       {t:'Cancelar a fatura na hora e emitir outra',pts:{com:.3}},
@@ -3613,7 +3613,7 @@ adm:{
     if(missed.length)q.push(`Na conferência, você não apontou: ${missed.map(x=>lc(x.label)).join('; ')}. Como você confere um documento antes de enviar ou pagar?`);
     else q.push('Você achou os 3 problemas nos documentos. Qual deles custaria mais caro para a empresa se passasse, e por quê?');
     if(e.golpe!==0)q.push('O e-mail do banco pedindo a senha era falso. Como você reconhece um e-mail de golpe?');
-    else if(e.adiantamento!==0)q.push('Você liberou ou recusou o adiantamento sem pedir documento. Como você trata um pedido de pagamento que chega só por WhatsApp?');
+    else if(e.adiantamento!==0)q.push('Pediram um adiantamento sem nota e você não explicou a recusa. Como você explicaria ao supervisor por que sem nota não tem pagamento, sem criar atrito?');
     else q.push('O cliente ameaçou segurar o pagamento por causa da fatura. Como você conduziria essa conversa por telefone?');
     return q}
 }};
