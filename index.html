@@ -3857,6 +3857,9 @@ stage.addEventListener('click',e=>{
 /* hidden reset for the team only: open the page with #turno-novo */
 if(location.hash==='#turno-novo'){store.del();history.replaceState(null,'','#turno')}
 addEventListener('hashchange',()=>{if(location.hash==='#turno-novo'){store.del();location.replace('#turno')}});
+/* hidden reset for the team: tap the DEMO badge 5 times quickly */
+(()=>{const badge=$('.tn-demo',tnRoot);if(!badge)return;let n=0,t=0;badge.style.cursor='default';
+  badge.addEventListener('click',()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;if(n>=5){n=0;store.del();if(running){abort();S=null}intro()}})})();
 window.__tnEnter=()=>{if(running){abort();S=null}intro()};
 intro();
 })();
