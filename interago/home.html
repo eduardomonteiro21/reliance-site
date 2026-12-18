@@ -2097,7 +2097,7 @@ button.ghost:disabled{opacity:.6;cursor:wait}
           <p class="say">Viva um turno na Reliance antes da entrevista.</p>
           <p class="lead">Em poucos minutos você vive um turno na operação do cais ou no administrativo e toma decisões em tempo real. A equipe de seleção vê como você pensa, não só o que está no currículo.</p>
         </div>
-        <a class="tn-go" href="#turno">Fazer o turno simulado<span class="arr">→</span></a>
+        <a class="tn-go" href="#turno">Experimentar o turno (demo)<span class="arr">→</span></a>
       </div>
     </div>
   </section>
@@ -2348,7 +2348,7 @@ const EN={
 "Logística integrada (ILS)":"Integrated logistics (ILS)","Gestão da cadeia com ON/AFTER HOOK, pré-stacking e REDEX em terminais parceiros.":"Supply chain management with ON/AFTER HOOK, pre-stacking and REDEX at partner terminals.",
 "Serviços integrados":"Integrated services","Apoio em exportação, importação e processos, incluindo operações de heavy lift.":"Support with exports, imports and processes, including heavy lift operations.",
 "Fale com a Reliance":"Talk to Reliance","Conte sobre a sua carga e receba uma proposta para a sua operação.":"Tell us about your cargo and get a quote for your operation.","Mensagem":"Message","Abre o WhatsApp com a mensagem pronta":"Opens WhatsApp with your message ready",
-"Visite o terminal":"Visit the terminal","Agende uma visita ao Cais do Saboó e ao nosso escritório em Santos.":"Schedule a visit to Cais do Saboó and to our office in Santos.","Fale conosco":"Contact us","Depois da candidatura · Etapa 2":"After you apply · Step 2","Viva um turno na Reliance antes da entrevista.":"Live a shift at Reliance before the interview.","Em poucos minutos você vive um turno na operação do cais ou no administrativo e toma decisões em tempo real. A equipe de seleção vê como você pensa, não só o que está no currículo.":"In a few minutes you live a shift on the quay or in the office and make decisions in real time. The hiring team sees how you think, not just what is on your résumé.","Fazer o turno simulado":"Take the simulated shift","Sede":"Head office","Redes":"Social",
+"Visite o terminal":"Visit the terminal","Agende uma visita ao Cais do Saboó e ao nosso escritório em Santos.":"Schedule a visit to Cais do Saboó and to our office in Santos.","Fale conosco":"Contact us","Depois da candidatura · Etapa 2":"After you apply · Step 2","Viva um turno na Reliance antes da entrevista.":"Live a shift at Reliance before the interview.","Em poucos minutos você vive um turno na operação do cais ou no administrativo e toma decisões em tempo real. A equipe de seleção vê como você pensa, não só o que está no currículo.":"In a few minutes you live a shift on the quay or in the office and make decisions in real time. The hiring team sees how you think, not just what is on your résumé.","Experimentar o turno (demo)":"Try the shift (demo)","Sede":"Head office","Redes":"Social",
 "Capítulo":"Chapter","Abrir menu":"Open menu","Fechar menu":"Close menu","Destaques da Reliance":"Reliance highlights","carrossel":"carousel","1 de 4":"1 of 4","2 de 4":"2 of 4","3 de 4":"3 of 4","4 de 4":"4 of 4",
 "Voo de drone sobre o Relianceport Terminals, no Cais do Saboó":"Drone flight over Relianceport Terminals at Cais do Saboó","Pátio do Relianceport Terminals com guindastes e navios ao fundo":"Relianceport Terminals yard with cranes and ships behind",
 "Carga de projeto descendo ao porão do navio":"Project cargo being lowered into the ship's hold","Navio Loa Jade em manobra com rebocador":"Loa Jade maneuvering with a tug","Próximo destaque":"Next highlight","Destaque anterior":"Previous highlight","Índice":"Index","Topo":"Top",
@@ -3421,7 +3421,8 @@ const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
 const two=n=>String(n).padStart(2,'0');
 const hhmm=m=>m?two(Math.floor(m/60)%24)+':'+two(m%60):'';
 const brl=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-const TN_LIVE=location.hostname.endsWith('relianceport.com.br');
+/* demo também no site oficial: o envio ao RH fica desligado até termos um canal próprio para relatório e áudio */
+const TN_LIVE=false;
 let audioBlob=null;
 let S=null,T=null,timers=[],running=false,rec=null,recStream=null,audioUrl=null,raf=0;
 
