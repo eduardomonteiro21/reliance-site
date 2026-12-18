@@ -3421,8 +3421,8 @@ const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
 const two=n=>String(n).padStart(2,'0');
 const hhmm=m=>m?two(Math.floor(m/60)%24)+':'+two(m%60):'';
 const brl=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
-/* demo também no site oficial: o envio ao RH fica desligado até termos um canal próprio para relatório e áudio */
-const TN_LIVE=false;
+/* the demo screens stay on everywhere; on the official site the result is also sent to the hiring team */
+const TN_LIVE=false,TN_SEND=location.hostname.endsWith('relianceport.com.br');
 let audioBlob=null;
 let S=null,T=null,timers=[],running=false,rec=null,recStream=null,audioUrl=null,raf=0;
 
@@ -3831,16 +3831,98 @@ function fim(withAudio){
   rep.email=S.email;
   store.set(JSON.stringify(rep));
   const first=esc(S.nome.split(' ')[0]||'');
-  if(!TN_LIVE){
-    show(`<span class="caps tn-k">Turno concluído</span><h2>Obrigado, ${first}. Seu turno foi enviado.</h2><p class="tn-p">A equipe de seleção da Reliance recebe suas decisões, o tempo de cada uma e o seu áudio. Se o seu perfil seguir no processo, entramos em contato para a entrevista.</p>
-<div class="tn-act"><button class="tn-btn" type="button" data-tn="rh">Ver o que o RH recebe (demo)</button><a class="tn-ghost" href="#carreiras">Voltar para Carreiras</a></div>`);return}
+  const okScreen=()=>show(`<span class="caps tn-k">Turno concluído</span><h2>Obrigado, ${first}. Seu turno foi enviado.</h2><p class="tn-p">A equipe de seleção da Reliance recebe suas decisões, o tempo de cada uma e o seu áudio. Se o seu perfil seguir no processo, entramos em contato para a entrevista.</p>
+<div class="tn-act">${TN_LIVE?'':'<button class="tn-btn" type="button" data-tn="rh">Ver o que o RH recebe (demo)</button>'}<a class="tn-ghost" href="#carreiras">Voltar para Carreiras</a></div>`);
+  if(!TN_SEND){okScreen();return}
   show(`<span class="caps tn-k">Turno concluído</span><h2>Enviando seu turno…</h2><p class="tn-p">Não feche esta página.</p>`);
-  sendRH(rep).then(()=>{
-    show(`<span class="caps tn-k">Turno concluído</span><h2>Obrigado, ${first}. Seu turno foi enviado.</h2><p class="tn-p">A equipe de seleção da Reliance recebe suas decisões, o tempo de cada uma e o seu áudio. Se o seu perfil seguir no processo, entramos em contato para a entrevista.</p><div class="tn-act"><a class="tn-ghost" href="#carreiras">Voltar para Carreiras</a></div>`);
-  }).catch(()=>{
+  sendRH(rep).then(okScreen).catch(()=>{
     show(`<span class="caps tn-k">Turno concluído</span><h2>Não conseguimos enviar agora.</h2><p class="tn-p">Suas respostas ficaram salvas. Escreva para selecao@relianceport.com.br com seu nome e o e-mail que usou aqui, e a equipe de seleção resolve com você.</p>`);
   });
 }
+/* ---------- PDF report for the hiring team (text + score bars, candidate audio attached inside the PDF) ---------- */
+function makePDF(r,t,audio){
+  const W=595,H=842,M=48;
+  const MAPC={8220:147,8221:148,8216:145,8217:146,8211:150,8212:151,8230:133,8226:149};
+  const enc=s=>{s=String(s).split('→').join('->').split('✓').join('').split('✕').join('').split('≥').join('>=');let o='';for(const ch of s){const c=ch.codePointAt(0);if(c<256)o+=String.fromCharCode(c);else if(MAPC[c])o+=String.fromCharCode(MAPC[c]);else o+='?'}return o};
+  const esc=s=>enc(s).split(BSL).join(BSL+BSL).split('(').join(BSL+'(').split(')').join(BSL+')');
+  const pages=[];let ops=[],y=H;
+  const newPage=()=>{ops=[];pages.push({ops,annots:[]});y=H-M};
+  const col=(r,g,b)=>(r/255).toFixed(3)+' '+(g/255).toFixed(3)+' '+(b/255).toFixed(3);
+  const text=(x,yy,s,size,bold,c)=>ops.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+(c||col(14,40,22))+' rg '+x.toFixed(1)+' '+yy.toFixed(1)+' Td ('+esc(s)+') Tj ET');
+  const rect=(x,yy,w,h,c)=>ops.push(c+' rg '+x.toFixed(1)+' '+yy.toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1)+' re f');
+  const wrap=(s,size,maxW)=>{const words=String(s).split(' ');const lines=[];let cur='';const cw=size*.5;for(const w of words){const n=cur?cur+' '+w:w;if(n.length*cw>maxW&&cur){lines.push(cur);cur=w}else cur=n}if(cur)lines.push(cur);return lines};
+  const need=h=>{if(y-h<M){newPage()}};
+  const para=(s,size,bold,c,x,maxW,lead)=>{x=x||M;maxW=maxW||W-2*M;lead=lead||size*1.38;wrap(s,size,maxW).forEach(l=>{need(lead);y-=lead;text(x,y,l,size,bold,c)})};
+  const section=s=>{need(40);y-=22;text(M,y,s.toUpperCase(),9,true,col(71,114,90));y-=8;rect(M,y,W-2*M,.6,col(210,216,211))};
+  newPage();
+  rect(0,H-96,W,96,col(14,40,22));
+  text(M,H-44,'RELIANCE  ·  Turno simulado',19,true,col(251,250,246));
+  text(M,H-66,t.name+'  ·  relatório para a equipe de seleção',11,false,col(184,230,50));
+  y=H-96-34;
+  text(M,y,r.nome,18,true);y-=18;
+  text(M,y,(r.email||'')+'   ·   '+r.date+'   ·   turno feito em '+r.total+' s',10,false,col(100,109,101));
+  text(W-M-120,H-96-34,r.overall+'%',30,true);text(W-M-120,H-96-50,'ADERÊNCIA AO TURNO',7.5,true,col(100,109,101));
+  y-=18;
+  t.axes.forEach(([k,l])=>{y-=20;text(M,y,l,10.5,false);const bx=M+190,bw=W-2*M-240;rect(bx,y-1,bw,9,col(230,234,231));rect(bx,y-1,bw*Math.max(0,Math.min(1,r.pct[k]/100)),9,col(108,198,68));text(W-M-34,y,r.pct[k]+'%',10.5,true)});
+  section('Sinais de conduta');
+  [['Saiu da aba',r.tab?r.tab+' vez(es)':'não saiu',r.tab>0],['Copiar / colar',r.paste?r.paste+' tentativa(s)':'nenhuma tentativa',r.paste>0],['Sem resposta (tempo esgotado)',r.to?r.to+' decisão(ões)':'respondeu tudo',r.to>0],['Áudio',r.audio?'gravado ('+r.audioSecs+' s) e anexado a este PDF':'não enviado',!r.audio]]
+    .forEach(([a,b,bad])=>{need(18);y-=16;text(M,y,a,10,false,col(100,109,101));text(M+190,y,b,10,true,bad?col(180,84,27):col(14,40,22))});
+  section('Decisões, na ordem');
+  r.log.forEach((l,i)=>{
+    need(44);y-=6;const yq=y-13.8;para((i+1)+'. '+l.q,10,true,null,M,W-2*M-60);
+    text(W-M-44,yq,l.secs.toFixed(1).replace('.',',')+' s',9,false,col(100,109,101));
+    para((l.ok?'CERTO  ':'ERRADO  ')+l.a,9.5,false,l.ok?col(46,122,30):col(180,84,27),M+14,W-2*M-80);
+  });
+  section('Áudio do candidato');
+  para('Pergunta: '+(r.aq||''),10.5,false);
+  if(audio){need(30);y-=22;rect(M,y-6,W-2*M,24,col(240,247,226));text(M+30,y+2,'Áudio anexado a este PDF ('+r.audioSecs+' s). Clique no clipe ao lado ou abra o painel de anexos do leitor de PDF.',9,true,col(46,90,20));
+    pages[pages.length-1].annots.push([M+6,y-4,M+22,y+14])}
+  else{y-=16;text(M,y,'O candidato não enviou áudio.',10,false,col(100,109,101))}
+  section('Perguntas sugeridas para a entrevista');
+  const missed=t.risk.items.filter(x=>!(r.found||[]).includes(x.id));
+  t.questions(r,missed).forEach((q,i)=>{y-=4;para((i+1)+'. '+q,10.5,false)});
+  need(30);y-=26;text(M,y,'Gerado automaticamente pelo turno simulado do site relianceport.com.br.',8,false,col(140,148,141));
+
+  /* assemble */
+  const chunks=[];let len=0;const offs=[];
+  const put=x=>{const b=typeof x==='string'?Uint8Array.from(x,c=>c.charCodeAt(0)&255):x;chunks.push(b);len+=b.length};
+  let n=0;const objs=[];const obj=()=>++n;
+  const cat=obj(),pgs=obj(),f1=obj(),f2=obj();
+  let fileObj=0,specObj=0;
+  if(audio){fileObj=obj();specObj=obj()}
+  const pageIds=pages.map(()=>({p:obj(),c:obj(),a:[]}));
+  pageIds.forEach((pi,i)=>{pages[i].annots.forEach(()=>pi.a.push(obj()))});
+  const fname='turno-'+t.id+'-audio.'+(audio&&String(audio.type).indexOf('mp4')>=0?'m4a':'webm');
+  const body={};
+  body[cat]='<< /Type /Catalog /Pages '+pgs+' 0 R'+(audio?' /Names << /EmbeddedFiles << /Names [('+fname+') '+specObj+' 0 R] >> >> /PageMode /UseAttachments':'')+' >>';
+  body[pgs]='<< /Type /Pages /Kids ['+pageIds.map(p=>p.p+' 0 R').join(' ')+'] /Count '+pageIds.length+' >>';
+  body[f1]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  body[f2]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  if(audio)body[specObj]='<< /Type /Filespec /F ('+fname+') /UF ('+fname+') /Desc ('+esc('Áudio do candidato')+') /EF << /F '+fileObj+' 0 R >> >>';
+  pageIds.forEach((pi,i)=>{
+    body[pi.p]='<< /Type /Page /Parent '+pgs+' 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /Font << /F1 '+f1+' 0 R /F2 '+f2+' 0 R >> >> /Contents '+pi.c+' 0 R'+(pi.a.length?' /Annots ['+pi.a.map(a=>a+' 0 R').join(' ')+']':'')+' >>';
+    pages[i].annots.forEach((rc,j)=>{body[pi.a[j]]='<< /Type /Annot /Subtype /FileAttachment /Rect ['+rc.map(v=>v.toFixed(1)).join(' ')+'] /FS '+specObj+' 0 R /Name /Paperclip /Contents ('+esc('Áudio do candidato')+') /C [0.42 0.78 0.27] >>'});
+  });
+  const streamFor={};
+  pageIds.forEach((pi,i)=>{streamFor[pi.c]=enc(pages[i].ops.join(NL))});
+  return (audio&&audio.arrayBuffer)?audio.arrayBuffer().then(go):Promise.resolve(go(null));
+  function go(ab){
+    const bin=ab?new Uint8Array(ab):null;
+    put('%PDF-1.7'+NL+'%'+String.fromCharCode(226,227,207,211)+NL);
+    for(let i=1;i<=n;i++){
+      offs[i]=len;put(i+' 0 obj'+NL);
+      if(streamFor[i]!==undefined){const s=streamFor[i];put('<< /Length '+s.length+' >>'+NL+'stream'+NL);put(s);put(NL+'endstream')}
+      else if(i===fileObj&&bin){put('<< /Type /EmbeddedFile /Subtype /'+(String(audio.type).indexOf('mp4')>=0?'audio#2Fmp4':'audio#2Fwebm')+' /Length '+bin.length+' /Params << /Size '+bin.length+' >> >>'+NL+'stream'+NL);put(bin);put(NL+'endstream')}
+      else put(body[i]);
+      put(NL+'endobj'+NL);
+    }
+    const xref=len;let x='xref'+NL+'0 '+(n+1)+NL+'0000000000 65535 f '+NL;
+    for(let i=1;i<=n;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n '+NL;
+    put(x+'trailer'+NL+'<< /Size '+(n+1)+' /Root '+cat+' 0 R >>'+NL+'startxref'+NL+xref+NL+'%%EOF'+NL);
+    return new Blob(chunks,{type:'application/pdf'});
+  }
+}
+
 function reportText(r,t){
   const L=[];const ax=t.axes.map(([k,l])=>l+' '+r.pct[k]+'%').join(' | ');
   L.push('TURNO SIMULADO · '+t.name.toUpperCase());
@@ -3859,16 +3941,16 @@ function reportText(r,t){
 function sendRH(r){
   const t=TR[r.area]||TR.op;
   if(typeof window.relianceSendApplication!=='function')return Promise.reject(new Error('bridge'));
-  const txt=reportText(r,t);
   const slug=(r.nome||'candidato').toLowerCase().split(' ').filter(Boolean).join('-').slice(0,40);
-  const txtFile=new File([txt],'turno-'+t.id+'-'+slug+'.txt',{type:'text/plain'});
-  const ext=audioBlob&&String(audioBlob.type).indexOf('mp4')>=0?'m4a':'webm';
-  const file=audioBlob?new File([audioBlob],'turno-'+t.id+'-'+slug+'-audio.'+ext,{type:audioBlob.type||'audio/webm'}):txtFile;
   const org=$('#ap-origem'),orig=org?org.value:'';
-  if(org)org.value='Turno simulado ('+t.name+') - '+r.overall+'% - Reliance';
-  const d={nome:r.nome,email:r.email,telefone:'',area:'Turno simulado · '+t.name,funcao:'Aderência '+r.overall+'%',base:'',link:'',mensagem:txt,arquivo:file};
   const restore=()=>{if(org)org.value=orig};
-  return window.relianceSendApplication(d).catch(e=>file===txtFile?Promise.reject(e):window.relianceSendApplication(Object.assign({},d,{arquivo:txtFile}))).then(v=>{restore();return v},e=>{restore();throw e});
+  const resumo='Turno simulado · '+t.name+' · aderência '+r.overall+'% · '+t.axes.map(([k,l])=>l+' '+r.pct[k]+'%').join(' · ')+' · relatório completo no PDF anexo'+(r.audio?', com o áudio do candidato dentro do PDF.':'.');
+  const send=blob=>{
+    if(org)org.value='Turno simulado ('+t.name+') - '+r.overall+'% - Reliance';
+    const file=new File([blob],'turno-'+t.id+'-'+slug+'.pdf',{type:'application/pdf'});
+    return window.relianceSendApplication({nome:r.nome,email:r.email,telefone:'',area:'Turno simulado · '+t.name,funcao:'Aderência '+r.overall+'%',base:'',link:'',mensagem:resumo,arquivo:file});
+  };
+  return makePDF(r,t,r.audio?audioBlob:null).then(send).catch(e=>r.audio?makePDF(Object.assign({},r,{audio:false}),t,null).then(send):Promise.reject(e)).then(v=>{restore();return v},e=>{restore();throw e});
 }
 
 /* ---------- 8. RH report (demo) ---------- */
