@@ -3871,7 +3871,7 @@ function makePDF(r,t,audio){
   section('Áudio do candidato');
   para('Pergunta: '+(r.aq||''),10.5,false);
   y-=6;para('Transcrição automática: '+(r.transcript?'“'+r.transcript+'”':'não disponível neste navegador (ouça o áudio em anexo).'),10.5,!!r.transcript,r.transcript?null:col(100,109,101));
-  if(audio){need(30);y-=22;rect(M,y-6,W-2*M,24,col(240,247,226));text(M+30,y+2,'Áudio ('+r.audioSecs+' s) enviado também como arquivo .wav separado no mesmo e-mail.',9,true,col(46,90,20));
+  if(audio){need(30);y-=22;rect(M,y-6,W-2*M,24,col(240,247,226));text(M+30,y+2,'Áudio ('+r.audioSecs+' s) enviado em outro e-mail, logo em seguida, como arquivo .wav.',9,true,col(46,90,20));
     pages[pages.length-1].annots.push([M+6,y-4,M+22,y+14])}
   else{y-=16;text(M,y,'O candidato não enviou áudio.',10,false,col(100,109,101))}
   section('Perguntas sugeridas para a entrevista');
@@ -3934,32 +3934,34 @@ function reportText(r,t){
   t.questions(r,missed).forEach(q=>L.push('- '+q));
   return L.join(NL);
 }
+/* small WAV (8-bit mono) so it plays anywhere and stays light */
 function toWav(blob){
   const AC=window.AudioContext||window.webkitAudioContext,OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
-  return blob.arrayBuffer().then(ab=>new Promise((res,rej)=>{const ac=new AC();ac.decodeAudioData(ab,b=>{try{ac.close()}catch(_){}res(b)},rej)})).then(buf=>{
-    const rate=16000,len=Math.max(1,Math.ceil(buf.duration*rate)),off=new OAC(1,len,rate),src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start(0);return off.startRendering()
-  }).then(rb=>{const d=rb.getChannelData(0),v=new DataView(new ArrayBuffer(44+d.length*2));const w=(o,str)=>{for(let i=0;i<str.length;i++)v.setUint8(o+i,str.charCodeAt(i))};
-    w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
-    for(let i=0;i<d.length;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}
-    return new Blob([v],{type:'audio/wav'})});
+  const render=(buf,rate)=>{const len=Math.max(1,Math.ceil(buf.duration*rate)),off=new OAC(1,len,rate),src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start(0);return off.startRendering().then(rb=>({rb,rate}))};
+  return blob.arrayBuffer().then(ab=>new Promise((res,rej)=>{const ac=new AC();ac.decodeAudioData(ab,b=>{try{ac.close()}catch(_){}res(b)},rej)}))
+    .then(buf=>{try{return render(buf,8000)}catch(_){return render(buf,22050)}})
+    .then(({rb,rate})=>{const d=rb.getChannelData(0),v=new DataView(new ArrayBuffer(44+d.length));const w=(o,str)=>{for(let i=0;i<str.length;i++)v.setUint8(o+i,str.charCodeAt(i))};
+      w(0,'RIFF');v.setUint32(4,36+d.length,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,d.length,true);
+      for(let i=0;i<d.length;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setUint8(44+i,Math.round(x*127+128))}
+      return new Blob([v],{type:'audio/wav'})});
 }
-const dataURL=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.onerror=()=>rej(fr.error);fr.readAsDataURL(b)});
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
 function sendRH(r){
   const t=TR[r.area]||TR.op;
   if(typeof window.relianceSendApplication!=='function')return Promise.reject(new Error('bridge'));
   const slug=(r.nome||'candidato').toLowerCase().split(' ').filter(Boolean).join('-').slice(0,40);
   const org=$('#ap-origem'),orig=org?org.value:'';
   const restore=()=>{if(org)org.value=orig};
-  const resumo='Turno simulado · '+t.name+' · aderência '+r.overall+'% · '+t.axes.map(([k,l])=>l+' '+r.pct[k]+'%').join(' · ')+' · relatório completo no PDF anexo'+(r.audio?' · áudio em .wav anexo':'')+(r.transcript?' · O candidato disse: “'+r.transcript+'”':'');
-  const f2=$('#ap-file2'),a2=$('#ap-arq2');
-  const clear2=()=>{if(f2)f2.value='';if(a2)a2.value=''};
-  const send=blob=>{
-    if(org)org.value='Turno simulado ('+t.name+') - '+r.overall+'% - Reliance';
-    const file=new File([blob],'turno-'+t.id+'-'+slug+'.pdf',{type:'application/pdf'});
-    return window.relianceSendApplication({nome:r.nome,email:r.email,telefone:'',area:'Turno simulado · '+t.name,funcao:'Aderência '+r.overall+'%',base:'',link:'',mensagem:resumo,arquivo:file});
-  };
-  const wavP=(r.audio&&audioBlob&&f2)?toWav(audioBlob).then(dataURL).then(u=>{f2.value=u;if(a2)a2.value='turno-'+t.id+'-'+slug+'-audio.wav'}).catch(()=>{}):Promise.resolve();
-  return wavP.then(()=>makePDF(r,t,r.audio?audioBlob:null)).then(send).catch(e=>r.audio?makePDF(Object.assign({},r,{audio:false}),t,null).then(send):Promise.reject(e)).then(v=>{restore();clear2();return v},e=>{restore();clear2();throw e});
+  const resumo='Turno simulado · '+t.name+' · aderência '+r.overall+'% · '+t.axes.map(([k,l])=>l+' '+r.pct[k]+'%').join(' · ')+' · relatório completo no PDF anexo'+(r.audio?' · o áudio chega em outro e-mail, logo em seguida':'')+(r.transcript?' · O candidato disse: “'+r.transcript+'”':'');
+  const lead=(origem,file,msg)=>{if(org)org.value=origem;return window.relianceSendApplication({nome:r.nome,email:r.email,telefone:'',area:'Turno simulado · '+t.name,funcao:'Aderência '+r.overall+'%',base:'',link:'',mensagem:msg,arquivo:file}).then(v=>{restore();return v},e=>{restore();throw e})};
+  const pdfLead=withAudio=>makePDF(withAudio?r:Object.assign({},r,{audio:false}),t,withAudio?audioBlob:null).then(b=>lead('Turno simulado ('+t.name+') - '+r.overall+'% - Reliance',new File([b],'turno-'+t.id+'-'+slug+'.pdf',{type:'application/pdf'}),resumo));
+  const small=!!(r.audio&&audioBlob&&audioBlob.size<350000);
+  /* 1) the PDF report (the part that must arrive) */
+  return pdfLead(small).catch(()=>pdfLead(false)).then(()=>{
+    /* 2) the audio as its own e-mail, best effort */
+    if(!r.audio||!audioBlob)return;
+    return withTimeout(toWav(audioBlob).then(w=>lead('Turno simulado - ÁUDIO de '+r.nome+' ('+t.name+') - Reliance',new File([w],'turno-'+t.id+'-'+slug+'-audio.wav',{type:'audio/wav'}),'Áudio do turno simulado de '+r.nome+'. Pergunta: '+(r.aq||'')+(r.transcript?' · Transcrição: “'+r.transcript+'”':''))),25000).catch(()=>{});
+  });
 }
 
 /* ---------- 8. RH report (demo) ---------- */
