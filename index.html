@@ -2089,7 +2089,7 @@ button.ghost:disabled{opacity:.6;cursor:wait}
           <p class="say">Viva um turno na Reliance antes da entrevista.</p>
           <p class="lead">Em poucos minutos você vive um turno na operação do cais ou no administrativo e toma decisões em tempo real. A equipe de seleção vê como você pensa, não só o que está no currículo.</p>
         </div>
-        <a class="tn-go" href="#turno">Experimentar o turno (demo)<span class="arr">→</span></a>
+        <a class="tn-go" href="#turno">Fazer o turno simulado<span class="arr">→</span></a>
       </div>
     </div>
   </section>
@@ -2340,7 +2340,7 @@ const EN={
 "Logística integrada (ILS)":"Integrated logistics (ILS)","Gestão da cadeia com ON/AFTER HOOK, pré-stacking e REDEX em terminais parceiros.":"Supply chain management with ON/AFTER HOOK, pre-stacking and REDEX at partner terminals.",
 "Serviços integrados":"Integrated services","Apoio em exportação, importação e processos, incluindo operações de heavy lift.":"Support with exports, imports and processes, including heavy lift operations.",
 "Fale com a Reliance":"Talk to Reliance","Conte sobre a sua carga e receba uma proposta para a sua operação.":"Tell us about your cargo and get a quote for your operation.","Mensagem":"Message","Abre o WhatsApp com a mensagem pronta":"Opens WhatsApp with your message ready",
-"Visite o terminal":"Visit the terminal","Agende uma visita ao Cais do Saboó e ao nosso escritório em Santos.":"Schedule a visit to Cais do Saboó and to our office in Santos.","Fale conosco":"Contact us","Depois da candidatura · Etapa 2":"After you apply · Step 2","Viva um turno na Reliance antes da entrevista.":"Live a shift at Reliance before the interview.","Em poucos minutos você vive um turno na operação do cais ou no administrativo e toma decisões em tempo real. A equipe de seleção vê como você pensa, não só o que está no currículo.":"In a few minutes you live a shift on the quay or in the office and make decisions in real time. The hiring team sees how you think, not just what is on your résumé.","Experimentar o turno (demo)":"Try the shift (demo)","Sede":"Head office","Redes":"Social",
+"Visite o terminal":"Visit the terminal","Agende uma visita ao Cais do Saboó e ao nosso escritório em Santos.":"Schedule a visit to Cais do Saboó and to our office in Santos.","Fale conosco":"Contact us","Depois da candidatura · Etapa 2":"After you apply · Step 2","Viva um turno na Reliance antes da entrevista.":"Live a shift at Reliance before the interview.","Em poucos minutos você vive um turno na operação do cais ou no administrativo e toma decisões em tempo real. A equipe de seleção vê como você pensa, não só o que está no currículo.":"In a few minutes you live a shift on the quay or in the office and make decisions in real time. The hiring team sees how you think, not just what is on your résumé.","Fazer o turno simulado":"Take the simulated shift","Sede":"Head office","Redes":"Social",
 "Capítulo":"Chapter","Abrir menu":"Open menu","Fechar menu":"Close menu","Destaques da Reliance":"Reliance highlights","carrossel":"carousel","1 de 4":"1 of 4","2 de 4":"2 of 4","3 de 4":"3 of 4","4 de 4":"4 of 4",
 "Voo de drone sobre o Relianceport Terminals, no Cais do Saboó":"Drone flight over Relianceport Terminals at Cais do Saboó","Pátio do Relianceport Terminals com guindastes e navios ao fundo":"Relianceport Terminals yard with cranes and ships behind",
 "Carga de projeto descendo ao porão do navio":"Project cargo being lowered into the ship's hold","Navio Loa Jade em manobra com rebocador":"Loa Jade maneuvering with a tug","Próximo destaque":"Next highlight","Destaque anterior":"Previous highlight","Índice":"Index","Topo":"Top",
@@ -3413,6 +3413,8 @@ const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
 const two=n=>String(n).padStart(2,'0');
 const hhmm=m=>m?two(Math.floor(m/60)%24)+':'+two(m%60):'';
 const brl=n=>'R$ '+n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const TN_LIVE=location.hostname.endsWith('relianceport.com.br');
+let audioBlob=null;
 let S=null,T=null,timers=[],running=false,rec=null,recStream=null,audioUrl=null,raf=0;
 
 function clearT(){timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[];cancelAnimationFrame(raf)}
@@ -3438,7 +3440,7 @@ const optsHtml=opts=>`<div class="tn-opts">${opts.map((o,i)=>`<button class="tn-
 
 /* tab-out and copy/paste are only recorded while the shift is running */
 document.addEventListener('visibilitychange',()=>{if(alive()&&document.hidden)S.tab++});
-['copy','cut','paste','contextmenu'].forEach(ev=>tnRoot.addEventListener(ev,e=>{if(!running)return;if(e.target&&e.target.id==='tn-nome')return;e.preventDefault();if(ev==='paste'||ev==='copy')S.paste++}));
+['copy','cut','paste','contextmenu'].forEach(ev=>tnRoot.addEventListener(ev,e=>{if(!running)return;if(e.target&&(e.target.id==='tn-nome'||e.target.id==='tn-email'))return;e.preventDefault();if(ev==='paste'||ev==='copy')S.paste++}));
 
 /* side-view person: feet on ground line gy */
 const fig=(x,gy,o={})=>{const s=o.s||1,h=gy-58*s,c=o.vest||'#F2994A';
@@ -3634,7 +3636,7 @@ function intro(){
   if(done==='started'){
     show(`<span class="caps tn-k">Link já utilizado</span><h2>Este turno foi interrompido.</h2><p class="tn-p">O turno começou e a página foi fechada antes do fim. O link não abre de novo, e a equipe de seleção vê que o turno ficou incompleto.</p>`);return}
   if(done){
-    show(`<span class="caps tn-k">Link já utilizado</span><h2>Este turno já foi feito.</h2><p class="tn-p">Cada candidato faz o turno uma única vez. As respostas já estão com a equipe de seleção.</p><div class="tn-act"><button class="tn-btn" type="button" data-tn="rh">Ver o relatório do RH (demo)</button></div>`);return}
+    show(`<span class="caps tn-k">Link já utilizado</span><h2>Este turno já foi feito.</h2><p class="tn-p">Cada candidato faz o turno uma única vez. As respostas já estão com a equipe de seleção.</p>${TN_LIVE?'':'<div class="tn-act"><button class="tn-btn" type="button" data-tn="rh">Ver o relatório do RH (demo)</button></div>'}`);return}
   show(`<span class="caps tn-k">Etapa 2 do processo seletivo</span>
 <h2>Viva um turno na Reliance.</h2>
 <p class="tn-p">Escolha a área da vaga. Nos próximos minutos as situações acontecem em tempo real, e você decide como faria no dia a dia.</p>
@@ -3648,20 +3650,21 @@ ${Object.values(TR).map(t=>`<button class="tn-area" type="button" role="radio" a
 <li><b>Áudio no final.</b> Você grava uma resposta de até 30 segundos. Deixe o microfone liberado.</li>
 </ul>
 <label class="tn-name">Seu nome<input id="tn-nome" autocomplete="name" placeholder="Nome completo" maxlength="80"></label>
+<label class="tn-name">Seu e-mail<input id="tn-email" type="email" autocomplete="email" placeholder="O mesmo da candidatura" maxlength="120"></label>
 <label class="tn-ok"><input type="checkbox" id="tn-aceite"><span>Li as regras e concordo com o registro da minha atividade nesta página, usado só no processo seletivo (LGPD).</span></label>
 <div class="tn-act"><button class="tn-btn" type="button" data-tn="start" disabled>Começar o turno</button><span class="tn-hint" id="tn-hint">Escolha a área para começar</span></div>`);
-  const nm=$('#tn-nome',stage),ok=$('#tn-aceite',stage),go=$('[data-tn=start]',stage),hint=$('#tn-hint',stage);let area='';
-  const chk=()=>{go.disabled=!(area&&nm.value.trim().length>=3&&ok.checked);hint.textContent=area?'Cerca de 6 minutos':'Escolha a área para começar'};
+  const nm=$('#tn-nome',stage),em=$('#tn-email',stage),ok=$('#tn-aceite',stage),go=$('[data-tn=start]',stage),hint=$('#tn-hint',stage);let area='';
+  const chk=()=>{go.disabled=!(area&&nm.value.trim().length>=3&&RX_MAIL.test(em.value.trim())&&ok.checked);hint.textContent=area?'Cerca de 6 minutos':'Escolha a área para começar'};
   $$('[data-area]',stage).forEach(b=>b.addEventListener('click',()=>{area=b.dataset.area;$$('[data-area]',stage).forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});go.dataset.area=area;chk()}));
-  nm.addEventListener('input',chk);ok.addEventListener('change',chk);
+  nm.addEventListener('input',chk);em.addEventListener('input',chk);ok.addEventListener('change',chk);
 }
 
 function start(area){
   T=TR[area]||TR.op;
-  const nome=($('#tn-nome',stage)||{value:''}).value.trim();
-  S={nome,area:T.id,t0:Date.now(),min:T.t0,log:[],sc:{seg:0,pri:0,ate:0,com:0},tab:0,paste:0,miss:0,found:[],to:0,ev:{}};
+  const nome=($('#tn-nome',stage)||{value:''}).value.trim(),email=($('#tn-email',stage)||{value:''}).value.trim();
+  S={nome,email,area:T.id,t0:Date.now(),min:T.t0,log:[],sc:{seg:0,pri:0,ate:0,com:0},tab:0,paste:0,miss:0,found:[],to:0,ev:{}};
   T.setup(S);tag.textContent='Turno simulado · '+T.name;
-  store.set('started');running=true;audioUrl=null;
+  store.set('started');running=true;audioUrl=null;audioBlob=null;
   briefing();
 }
 
@@ -3798,7 +3801,7 @@ function audioStep(){
     chunks=[];rec=new MediaRecorder(recStream);rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
     rec.onstop=()=>{clearTimeout(tStop);mic.classList.remove('on');cancelAnimationFrame(raf);bars.forEach(b=>b.style.height='10%');
       try{recStream&&recStream.getTracks().forEach(t=>t.stop())}catch(_){}recStream=null;
-      const blob=new Blob(chunks,{type:(chunks[0]&&chunks[0].type)||'audio/webm'});if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);
+      const blob=new Blob(chunks,{type:(chunks[0]&&chunks[0].type)||'audio/webm'});if(audioUrl)URL.revokeObjectURL(audioUrl);audioBlob=blob;audioUrl=URL.createObjectURL(blob);
       S.audioSecs=Math.round((performance.now()-t0)/1000);rs.textContent='Resposta gravada · '+S.audioSecs+' s. Toque para regravar.';
       $('#tn-play',stage).innerHTML='<audio controls src="'+audioUrl+'"></audio>';$('#tn-fim',stage).disabled=false};
     try{const ac=new (window.AudioContext||window.webkitAudioContext)();const an=ac.createAnalyser();an.fftSize=64;ac.createMediaStreamSource(recStream).connect(an);const d=new Uint8Array(an.frequencyBinCount);
@@ -3816,9 +3819,47 @@ function fim(withAudio){
   const pct={};T.axes.forEach(([k])=>pct[k]=Math.round(Math.min(1,S.sc[k]/T.max[k])*100));
   const overall=Math.round(T.axes.reduce((a,[k])=>a+pct[k]*T.w[k],0));
   const rep={nome:S.nome,area:T.id,sub:S.sub,ship:S.ship,date:new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}),total,pct,overall,log:S.log,tab:S.tab,paste:S.paste,to:S.to,miss:S.miss,found:S.found,ev:S.ev,aq:S.aq,audio:!!withAudio,audioSecs:S.audioSecs||0};
+  rep.email=S.email;
   store.set(JSON.stringify(rep));
-  show(`<span class="caps tn-k">Turno concluído</span><h2>Obrigado, ${esc(S.nome.split(' ')[0]||'')}. Seu turno foi enviado.</h2><p class="tn-p">A equipe de seleção da Reliance recebe suas decisões, o tempo de cada uma e o seu áudio. Se o seu perfil seguir no processo, entramos em contato para a entrevista.</p>
-<div class="tn-act"><button class="tn-btn" type="button" data-tn="rh">Ver o que o RH recebe (demo)</button><a class="tn-ghost" href="#carreiras">Voltar para Carreiras</a></div>`);
+  const first=esc(S.nome.split(' ')[0]||'');
+  if(!TN_LIVE){
+    show(`<span class="caps tn-k">Turno concluído</span><h2>Obrigado, ${first}. Seu turno foi enviado.</h2><p class="tn-p">A equipe de seleção da Reliance recebe suas decisões, o tempo de cada uma e o seu áudio. Se o seu perfil seguir no processo, entramos em contato para a entrevista.</p>
+<div class="tn-act"><button class="tn-btn" type="button" data-tn="rh">Ver o que o RH recebe (demo)</button><a class="tn-ghost" href="#carreiras">Voltar para Carreiras</a></div>`);return}
+  show(`<span class="caps tn-k">Turno concluído</span><h2>Enviando seu turno…</h2><p class="tn-p">Não feche esta página.</p>`);
+  sendRH(rep).then(()=>{
+    show(`<span class="caps tn-k">Turno concluído</span><h2>Obrigado, ${first}. Seu turno foi enviado.</h2><p class="tn-p">A equipe de seleção da Reliance recebe suas decisões, o tempo de cada uma e o seu áudio. Se o seu perfil seguir no processo, entramos em contato para a entrevista.</p><div class="tn-act"><a class="tn-ghost" href="#carreiras">Voltar para Carreiras</a></div>`);
+  }).catch(()=>{
+    show(`<span class="caps tn-k">Turno concluído</span><h2>Não conseguimos enviar agora.</h2><p class="tn-p">Suas respostas ficaram salvas. Escreva para selecao@relianceport.com.br com seu nome e o e-mail que usou aqui, e a equipe de seleção resolve com você.</p>`);
+  });
+}
+function reportText(r,t){
+  const L=[];const ax=t.axes.map(([k,l])=>l+' '+r.pct[k]+'%').join(' | ');
+  L.push('TURNO SIMULADO · '+t.name.toUpperCase());
+  L.push('Candidato: '+r.nome+' · '+r.email);
+  L.push('Data: '+r.date+' · tempo total: '+r.total+' s');
+  L.push('Aderência ao turno: '+r.overall+'%  ('+ax+')');
+  L.push('Sinais: saiu da aba '+r.tab+'x · copiar/colar '+r.paste+'x · sem resposta '+r.to+' · áudio '+(r.audio?r.audioSecs+' s (anexo)':'não enviado'));
+  L.push('');L.push('DECISÕES');
+  r.log.forEach((l,i)=>L.push((i+1)+'. '+l.q+' -> '+(l.ok?'CERTO':'ERRADO')+': '+l.a+' ('+l.secs.toFixed(1)+' s)'));
+  L.push('');L.push('PERGUNTA DO ÁUDIO: '+(r.aq||''));
+  L.push('');L.push('PERGUNTAS PARA A ENTREVISTA');
+  const missed=t.risk.items.filter(x=>!(r.found||[]).includes(x.id));
+  t.questions(r,missed).forEach(q=>L.push('- '+q));
+  return L.join(NL);
+}
+function sendRH(r){
+  const t=TR[r.area]||TR.op;
+  if(typeof window.relianceSendApplication!=='function')return Promise.reject(new Error('bridge'));
+  const txt=reportText(r,t);
+  const slug=(r.nome||'candidato').toLowerCase().split(' ').filter(Boolean).join('-').slice(0,40);
+  const txtFile=new File([txt],'turno-'+t.id+'-'+slug+'.txt',{type:'text/plain'});
+  const ext=audioBlob&&String(audioBlob.type).indexOf('mp4')>=0?'m4a':'webm';
+  const file=audioBlob?new File([audioBlob],'turno-'+t.id+'-'+slug+'-audio.'+ext,{type:audioBlob.type||'audio/webm'}):txtFile;
+  const org=$('#ap-origem'),orig=org?org.value:'';
+  if(org)org.value='Turno simulado ('+t.name+') - '+r.overall+'% - Reliance';
+  const d={nome:r.nome,email:r.email,telefone:'',area:'Turno simulado · '+t.name,funcao:'Aderência '+r.overall+'%',base:'',link:'',mensagem:txt,arquivo:file};
+  const restore=()=>{if(org)org.value=orig};
+  return window.relianceSendApplication(d).catch(e=>file===txtFile?Promise.reject(e):window.relianceSendApplication(Object.assign({},d,{arquivo:txtFile}))).then(v=>{restore();return v},e=>{restore();throw e});
 }
 
 /* ---------- 8. RH report (demo) ---------- */
@@ -3858,7 +3899,7 @@ stage.addEventListener('click',e=>{
 if(location.hash==='#turno-novo'){store.del();history.replaceState(null,'','#turno')}
 addEventListener('hashchange',()=>{if(location.hash==='#turno-novo'){store.del();location.replace('#turno')}});
 /* hidden reset for the team: tap the DEMO badge 5 times quickly */
-(()=>{const badge=$('.tn-demo',tnRoot);if(!badge)return;let n=0,t=0;badge.style.cursor='default';
+(()=>{const badge=$('.tn-demo',tnRoot);if(!badge)return;if(TN_LIVE){badge.hidden=true;return}let n=0,t=0;badge.style.cursor='default';
   badge.addEventListener('click',()=>{const now=Date.now();n=now-t<1500?n+1:1;t=now;if(n>=5){n=0;store.del();if(running){abort();S=null}intro()}})})();
 window.__tnEnter=()=>{if(running){abort();S=null}intro()};
 intro();
